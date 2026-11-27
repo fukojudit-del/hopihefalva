@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101a30"><title>Hópihefalva – Varázslatos téli varázslófalu</title>
+<style>
+:root{--gold:#ecca87;--mint:#b3e3da;--ink:#f7f2e6;--line:#ead9af46;--glass:#101d31d9;--paper:#fff9ef}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;background:#1a3554;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #fff3a7;outline-offset:3px}#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(ellipse at 58% 45%,#a8c6d4 0%,#6f8ea3 44%,#36536f 96%)}#weather{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:3}.vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#16334f40 0%,transparent 18%,transparent 78%,#12304935 100%),radial-gradient(ellipse at center,transparent 48%,#0f1e2b16 100%);z-index:4}.skyMoon{pointer-events:none;position:fixed;top:11%;right:15%;z-index:2;width:70px;height:70px;border-radius:100%;background:#fff5cb;box-shadow:0 0 42px #f4e3b299,0 0 110px #ffe4a44b;opacity:.86}.appTop{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:21px clamp(16px,3vw,48px);pointer-events:none}.brand,.topBtns{pointer-events:auto}.brand .eyebrow{font-size:11px;font-weight:700;letter-spacing:3.2px;text-transform:uppercase;color:#ead6a4;text-shadow:0 2px 9px #080f19}.brand h1{font:normal clamp(27px,3vw,49px) Georgia,serif;line-height:1;margin:7px 0 7px;text-shadow:0 4px 17px #091528;font-weight:500;letter-spacing:.3px}.brand p{margin:0;color:#e3e3db;font-size:13px;text-shadow:0 3px 8px #081626}.topBtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid #efe4c766;border-radius:13px;background:#0d273ccf;color:#f8e9d0;padding:11px 15px;box-shadow:0 5px 25px #0005;font-size:12px;font-weight:800;backdrop-filter:blur(12px);transition:background .16s}.btn:hover{background:#31546a}.btn.gold{background:linear-gradient(120deg,#eed69e,#d9af72);color:#322a26;border-color:#fff1b1}.btn.gold:hover{filter:brightness(1.09)}.btn.selected{background:#3a776a;color:#ecffef;border-color:#b9e8ca}.viewToolbar{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:18;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dec9945c;background:#0b2035dd;border-radius:19px;box-shadow:0 16px 55px #0008;backdrop-filter:blur(14px);max-width:calc(100vw - 28px)}.viewToolbar .separator{height:28px;width:1px;background:#ffffff25}.viewToolbar .btn{white-space:nowrap;box-shadow:none;padding:11px 14px}.hint{font-size:12px;color:#d6dfdc;white-space:nowrap}.nearby{position:fixed;top:46%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:8;display:none;background:#10293bd8;padding:11px 16px;border:1px solid #e6d3a97a;border-radius:13px;color:#fff4d8;font-size:14px;font-weight:700;text-align:center;backdrop-filter:blur(5px);text-shadow:0 1px #0004}.nearby.show{display:block}.crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;opacity:.7;color:#fff3dd;font-size:18px;display:none}.crosshair.show{display:block}.markers{position:fixed;inset:0;pointer-events:none;z-index:8}.marker{position:absolute;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;border:2px solid #fbe4b8;background:linear-gradient(150deg,#ffd99c,#bf915d);color:#3c2a23;font:800 15px Georgia,serif;box-shadow:0 4px 13px #001c2999,0 0 15px #f4d18c77;pointer-events:auto;transition:opacity .15s,background .15s}.marker:hover{background:#fff3ce;transform:translate(-50%,-50%) scale(1.2)}.marker.done{background:linear-gradient(#a7dab8,#55866e);color:#fff;border-color:#e4ffdc}.marker.locked{background:#73808d;color:#e8e8ed;border-color:#ddd9d2;opacity:.6}.marker:after{content:'';position:absolute;top:30px;left:15px;height:15px;width:2px;background:#ffe5a89e}.marker[hidden]{display:none}.sidebarToggle{position:fixed;top:48%;right:0;z-index:22;transform:translateY(-50%);border:1px solid #ead3a76a;border-right:0;border-radius:16px 0 0 16px;background:#10273feb;color:#fae3b7;padding:15px 11px;writing-mode:vertical-rl;letter-spacing:1.6px;font-size:12px;font-weight:800;box-shadow:0 8px 24px #0005}.sidebar{position:fixed;z-index:21;right:16px;top:108px;bottom:93px;width:278px;max-width:calc(100vw - 40px);border:1px solid #ebd7a163;background:#102438ed;border-radius:23px;padding:18px;box-shadow:0 24px 70px #0007;backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:13px;transition:transform .28s,opacity .28s}.sidebar.closed{transform:translateX(calc(100% + 50px));opacity:0;pointer-events:none}.sidebar h2{margin:0;font:normal 23px Georgia,serif;color:#f4dfb6}.sidebar p{margin:4px 0 0;font-size:12px;color:#d1dadc;line-height:1.4}.dayGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;overflow:auto;min-height:0;padding:2px}.dayBtn{height:47px;border:1px solid #e3d3ad55;border-radius:10px;background:#ffffff12;color:#fff3d4;font-size:17px;font-weight:800}.dayBtn:hover{background:#eadab33b}.dayBtn.done{background:#466e5b;color:#eff8ed}.dayBtn.locked{opacity:.42}.progress{font-size:12px;color:#e5e8e3;border-top:1px solid #ffffff24;padding-top:12px}.bar{height:7px;background:#ffffff18;border-radius:10px;margin-top:8px;overflow:hidden}.bar>span{display:block;height:100%;width:0;background:#e6c07e;border-radius:10px}.sidebarFoot{font-size:11px;line-height:1.45;color:#c7d6d8}.controls{position:fixed;bottom:105px;left:25px;z-index:14;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;touch-action:none}.ctrl{font-size:22px;border:1px solid #dfeee678;background:#0d304bd4;color:#fff1d8;border-radius:15px;box-shadow:0 6px 21px #0007;user-select:none;touch-action:none}.ctrl:active,.ctrl.held{background:#6f8668}.ctrl.forward{grid-column:2;grid-row:1}.ctrl.left{grid-column:1;grid-row:2}.ctrl.back{grid-column:2;grid-row:2}.ctrl.right{grid-column:3;grid-row:2}.lookhelp{position:fixed;left:24px;bottom:80px;color:#e4e6d8aa;font-size:10px;z-index:7;display:none}.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:24;background:#102d3ce6;color:#eaf7ed;border:1px solid #e8d7a477;border-radius:12px;padding:10px 18px;font-size:13px;pointer-events:none;display:none;box-shadow:0 5px 19px #0009}.toast.show{display:block}
+/* Modals */.backdrop{position:fixed;inset:0;z-index:50;background:#07101bd1;display:none;place-items:center;padding:18px;backdrop-filter:blur(8px)}.backdrop.show{display:grid}.modal{width:min(680px,100%);max-height:90vh;overflow-y:auto;background:var(--paper);color:#243b42;border:5px solid #d9b67d;border-radius:23px;box-shadow:0 25px 100px #000a}.modalHead{background:linear-gradient(110deg,#344d50,#1a3b4a);padding:22px 26px;display:flex;align-items:center;gap:14px;color:#fff0d3}.modalNo{font:normal 40px Georgia,serif;background:linear-gradient(#f3dcab,#d6ad6d);color:#3f352a;border-radius:13px;min-width:60px;height:65px;display:grid;place-items:center}.modalLabel{color:#edd2a1;font-size:11px;letter-spacing:2px;text-transform:uppercase}.modal h2{font:normal 28px Georgia,serif;margin:5px 0 0}.modal .close{margin-left:auto;align-self:start;background:#ffffff22;border:0;border-radius:50%;color:white;font-size:24px;width:35px;height:35px}.modalBody{padding:24px 28px 8px}.intro{font-size:18px;line-height:1.6;white-space:pre-line;margin:0 0 12px}.poem{background:#f1e7d5;border:1px solid #d5bc92;border-radius:15px;text-align:center;font:normal 21px/1.8 Georgia,serif;white-space:pre-line;padding:18px;margin:12px 0}.question{font-size:16px;font-weight:700;white-space:pre-line;line-height:1.5;margin:13px 0;padding:12px 14px;border-left:4px solid #b47761;background:#f2e8d8;border-radius:0 12px 12px 0}.answer{border:1px solid #c5d6c6;background:#e8f0e5;padding:12px 15px;border-radius:12px;font-size:15px;margin-top:12px}.modalBtns{display:flex;gap:9px;flex-wrap:wrap;padding:16px 28px 24px}.modalBtns button,.settings button{border:0;border-radius:12px;padding:12px 15px;background:#315a53;color:#fffaf0;font-size:13px;font-weight:800}.modalBtns button.secondary,.settings button.secondary{background:#e5e0d1;color:#37484d}.film{background:linear-gradient(#477694,#a8cbd7 70%,#edf4ea 71%);position:relative;overflow:hidden;border:5px solid #e0d0b4;border-radius:15px;height:225px;margin-top:14px}.film svg{display:block;width:100%;height:100%}.film .move,.film .twinkle,.film .float,.film .glow,.film .pulse,.film .scarf-arrive,.film .snowman-grin{transform-box:fill-box;transform-origin:center}.film.play .move{animation:moveAcross 10s ease-in-out infinite}.film.play .twinkle{animation:twinkle 4s ease-in-out infinite}.film.play .float{animation:floaty 6s ease-in-out infinite}.film.play .glow{animation:glow 10s ease-in-out infinite}.film.play .pulse{animation:pulse 3s ease-in-out infinite}.film.play .scarf-arrive{animation:scarfArrival 10s ease-in-out infinite}.film.play .snowman-grin{animation:smileArrival 10s ease-in-out infinite}@keyframes moveAcross{0%,10%{transform:translateX(-105px)}55%,75%{transform:translateX(110px)}100%{transform:translateX(-105px)}}@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.24)}}@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(45px,65px)}}@keyframes glow{0%,20%{opacity:.25}45%,90%{opacity:1}100%{opacity:.25}}@keyframes pulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.15)}}@keyframes scarfArrival{0%,17%{transform:translate(-155px,-38px) rotate(-18deg);opacity:.84}40%,85%{transform:none;opacity:1}100%{transform:translate(-155px,-38px) rotate(-18deg);opacity:.84}}@keyframes smileArrival{0%,24%{opacity:.15}35%,90%{opacity:1}100%{opacity:.15}}.filmNote{font-size:12px;color:#567;line-height:1.5;margin-top:8px}.videoPanel{border:1px solid #c2d2db;background:#edf4f6;padding:14px;border-radius:14px;margin:14px 0}.videoPanel h3{margin:0 0 6px;font:normal 21px Georgia,serif}.videoPanel p{font-size:13px;color:#456}.videoLinks{display:flex;flex-wrap:wrap;gap:9px}.videoLinks button,.videoLinks a{border:0;border-radius:11px;background:#30586a;color:white;padding:11px 13px;text-decoration:none;font-size:13px;font-weight:800}.videoLinks a{background:#e3d7c1;color:#344853}.videoFrame{display:block;width:100%;height:310px;margin-top:11px;border:0;border-radius:8px}.cinemaPanel{margin:14px 0;padding:16px;border-radius:18px;border:1px solid #c9b48c;background:linear-gradient(180deg,#fff8ec,#efe2c9)}.cinemaMarquee{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#8f2230,#bf4755 55%,#7c1b2b);color:#fff7dd;border-radius:16px;padding:14px 18px;box-shadow:inset 0 0 0 2px #f2d59d66,0 6px 18px #6b2a2a22}.cinemaMarquee h3{margin:0;font:normal 24px Georgia,serif}.cinemaMarquee small{display:block;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#ffe2b3}.ticket{background:#fff3da;color:#7a4d1d;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800;text-align:center;min-width:82px;border:1px dashed #c9954c}.screenFrame{position:relative;margin-top:14px;padding:18px 18px 20px;border-radius:18px;background:linear-gradient(180deg,#5b1424,#7d2034 24%,#220d18 25%,#2a2134 100%);overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff12}.screenCurtain{position:absolute;top:0;bottom:0;width:18%;background:repeating-linear-gradient(90deg,#7a1731 0 13px,#981f3e 13px 26px,#6f122b 26px 39px);opacity:.96}.screenCurtain.left{left:0;border-right:2px solid #e7c07f55}.screenCurtain.right{right:0;border-left:2px solid #e7c07f55}.screenInner{position:relative;margin:8px auto 0;width:min(100%,420px);min-height:210px;border-radius:14px;background:linear-gradient(180deg,#edf3f8,#c6d7e2 58%,#8ba0aa);border:8px solid #f4e7c9;box-shadow:0 8px 24px #0005,inset 0 0 0 2px #fffdf5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px;text-align:center}.screenInner:before{content:'✦ Hópihefalva Mesemozi ✦';position:absolute;top:12px;left:0;right:0;font-size:12px;letter-spacing:1.8px;color:#5b6e7d;text-transform:uppercase}.screenIcon{font-size:46px;filter:drop-shadow(0 4px 4px #ffffff80);margin-top:10px}.screenInner h4{margin:10px 0 8px;font:normal 29px Georgia,serif;color:#253f4a}.screenInner p{margin:0;max-width:31ch;line-height:1.55;color:#395a67;font-size:15px}.cinemaControls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}.cinemaControls a,.cinemaControls button{border:0;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:800;text-decoration:none;cursor:pointer}.cinemaControls .openFilm{background:#315a53;color:#fffaf0}.cinemaControls .copyFilm{background:#e8ddc9;color:#32474a}.cinemaFooter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#5f5d57;font-size:12px}.popcorn{font-size:24px}.settings{width:min(530px,100%);max-height:90vh;overflow-y:auto;background:#fffbf2;color:#253b42;border-radius:22px;padding:26px;border:4px solid #d3b47c}.settings h2{font:normal 29px Georgia,serif;margin:0 0 9px}.settings p{color:#536971;font-size:13px;line-height:1.5}.settings label{font-size:14px;font-weight:700;display:block;margin:13px 0 5px}.settings input[type=url]{width:100%;padding:11px;border:1px solid #b6c4c6;border-radius:10px;font-size:14px;background:white}.settingRow{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #d7d9d4}.settingRow label{margin:0}.settingRow small{font-size:12px;color:#586e77;line-height:1.4;display:block;margin-top:3px}.settingRow input{width:20px}.settingsActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tag{color:#e0bb7f;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+@media (max-width:900px){.brand h1{font-size:30px}.brand p{display:none}.appTop{padding:15px;align-items:center}.topBtns .btn{padding:9px 10px}.sidebar{top:89px;bottom:90px;right:9px;width:250px}.viewToolbar{bottom:15px}.hint{display:none}.controls{left:10px;bottom:77px;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.ctrl{font-size:19px}.sidebarToggle{top:43%}.modalBody{padding:16px 20px 6px}.modalHead{padding:16px}.modalBtns{padding:13px 18px 22px}.intro{font-size:16px}}@media(max-width:550px){.brand .eyebrow{font-size:9px;letter-spacing:1.4px}.brand h1{font-size:25px}.topBtns{max-width:50%}.topBtns .btn{font-size:10px;padding:9px}.viewToolbar{padding:6px;gap:5px}.viewToolbar .btn{padding:9px;font-size:11px}.sidebar{width:calc(100% - 24px);top:94px;bottom:88px}.skyMoon{right:11%;width:48px;height:48px}.controls{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px)}.modal h2{font-size:23px}}
+
+/* További felfedezőhelyek, bagolyposta és varázspince */
+.secretMarkers{position:fixed;inset:0;pointer-events:none;z-index:10}
+.secretPin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border:2px solid #fff4c4;border-radius:22px;background:linear-gradient(145deg,#fff1ce,#d8b27f);box-shadow:0 6px 21px #3d345588,0 0 0 5px #fff3cc33;color:#3e3a34;min-width:48px;min-height:44px;padding:5px 9px;display:grid;place-items:center;gap:0;cursor:pointer;transition:scale .18s,filter .18s}
+.secretPin:hover,.secretPin:focus-visible{scale:1.12;filter:brightness(1.09)}.secretPin .pinIcon{font-size:23px;line-height:1}.secretPin small{font-size:9px;font-weight:900;letter-spacing:.3px;white-space:nowrap}.secretPin[hidden]{display:none}
+.questBtn{border:1px solid #edd5a77d;border-radius:12px;background:#3c5a57;color:#fff4db;padding:10px 12px;font:700 12px 'Trebuchet MS',Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px #192c3444}
+.questBtn:hover{background:#52756d}.questNote{position:fixed;bottom:91px;right:18px;z-index:15;max-width:290px;border:1px solid #d5c29386;border-radius:14px;padding:10px 13px;background:#173c4ade;color:#fff3d4;font-size:12px;line-height:1.4;box-shadow:0 8px 26px #15243b55;pointer-events:none}
+.questModal{width:min(780px,100%);max-height:92vh;overflow-y:auto;background:#fff9ed;color:#2d3e42;border:5px solid #cfa969;border-radius:24px;box-shadow:0 24px 100px #081727a8}
+.questTop{background:linear-gradient(125deg,#294b53,#526250,#203d4f);color:#fff3d2;padding:17px 20px;display:flex;align-items:center;gap:15px}
+.questTop h2{font:normal clamp(23px,3vw,32px) Georgia,serif;margin:3px 0}.questTop p{font-size:12px;margin:0;color:#e5e9d8}.questClose{margin-left:auto;border:1px solid #ffe6b377;border-radius:50%;width:36px;height:36px;background:#ffffff20;color:white;font-size:24px;cursor:pointer}
+.questTabs{display:flex;gap:7px;flex-wrap:wrap;padding:13px 15px 6px;background:#efe6d5}
+.questTabs button{border:1px solid #c3ae86;border-radius:12px;padding:9px 11px;background:#fff9ed;color:#4a4b41;cursor:pointer;font-size:12px;font-weight:800}.questTabs button.active{background:#315c56;color:#fff7e2;border-color:#315c56}
+.questBody{padding:18px 24px 25px;line-height:1.58;font-size:16px}.questBody h3{font:normal 26px Georgia,serif;color:#3f5952;margin:5px 0 10px}.questBody h4{font:normal 21px Georgia,serif;margin:19px 0 7px;color:#425d57}.questBody p{margin:8px 0 11px}.questBody .lead{font-size:17px}
+.questBody .parchment{background:#fcf1d8;border:1px solid #cdaa70;border-radius:15px;padding:16px 19px;box-shadow:inset 0 0 26px #e6c99455;margin:13px 0}
+.questBody .questRow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:15px 0}.questBody button{border:0;border-radius:10px;background:#34685d;color:white;padding:11px 15px;cursor:pointer;font-weight:800}.questBody button.secondary{background:#e2d6c2;color:#43524c}.questBody button:focus-visible,.questTabs button:focus-visible{outline:3px solid #d49640;outline-offset:2px}
+.questBody input,.questBody textarea{font:inherit;width:100%;border:1px solid #b5baad;background:#fffefa;color:#283c42;border-radius:11px;padding:12px;resize:vertical;min-height:46px}.questBody textarea{min-height:110px}
+.cipherKey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}.cipherKey div{background:#fffaf0;border:1px solid #e6cea3;border-radius:9px;padding:8px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:18px}.cipherKey strong{color:#2e6055}
+.cipherString{font:700 clamp(19px,4vw,27px) Georgia,serif;letter-spacing:4px;text-align:center;padding:17px 4px;line-height:1.9;word-break:normal}
+.feedback{font-weight:800;color:#34685d;min-height:25px}.feedback.error{color:#9e4b42}
+.tunnelScene,.cellarScene{border-radius:16px;border:3px solid #d0b386;min-height:184px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;padding:22px;color:#fff6dd;margin:14px 0;isolation:isolate;text-shadow:0 2px 6px #000a}
+.tunnelScene{background:radial-gradient(ellipse at 50% 65%,#c9b57a44 0%,transparent 35%),repeating-radial-gradient(ellipse at 50% 110%,#877b69 0 12px,#5a5a63 14px 27px,#353e4b 30px 51px);box-shadow:inset 0 0 90px #080f24bd}
+.tunnelScene:before{content:'✧';font-size:75px;position:absolute;top:3%;left:44%;color:#e7d6a4;opacity:.72}
+.cellarScene{min-height:205px;background:linear-gradient(#1e3c4b8c,#11262a9a),repeating-linear-gradient(0deg,#927969 0 4px,#baa78b 5px 26px,#594f47 27px 30px);box-shadow:inset 0 0 70px #080f14ab}
+.cellarScene:before{content:'📜    📚    🔮';position:absolute;top:21px;left:0;right:0;font-size:49px;filter:drop-shadow(0 10px 7px #0008)}
+.letterScene{display:grid;grid-template-columns:auto 1fr;gap:17px;align-items:center;padding:14px;background:#e8efe7;border-radius:15px}.owlIllustration{font-size:65px;filter:drop-shadow(0 4px 3px #29463f44)}
+.miniQuestGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.miniQuestGrid button{min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#f0e4cd;color:#3c4b49;border:1px solid #cab389;font-size:14px}.miniQuestGrid button span{font-size:31px}
+.storyPaper{background:#fffdfa;border-left:5px solid #c6a674;padding:18px 22px;line-height:1.85;font-size:17px;border-radius:10px;box-shadow:0 5px 18px #3b342414}
+.drawTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0}.drawTools button{padding:7px 12px}.drawTools .swatch{width:37px;height:37px;border:3px solid #eee5cf;border-radius:50%;min-width:37px;padding:0;box-shadow:0 0 0 1px #8f8d7b}.drawTools .swatch.active{outline:3px solid #43796d;outline-offset:2px}
+#questDrawing{display:block;width:100%;height:auto;max-height:350px;border:2px solid #d3b88d;border-radius:12px;touch-action:none;background:#fffefa}
+@media(max-width:650px){.questBody{padding:13px 14px 20px;font-size:15px}.questTabs{gap:5px;padding:10px 9px}.questTabs button{font-size:11px;padding:8px}.cipherKey{grid-template-columns:repeat(2,minmax(0,1fr))}.miniQuestGrid{grid-template-columns:1fr 1fr}.letterScene{grid-template-columns:1fr;text-align:center}.questNote{font-size:10px;bottom:78px;max-width:185px;right:5px}.secretPin small{display:none}.secretPin{min-width:40px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){.secretPin{transition:none}}
+
+
+/* Mobilon külön sorban maradnak az irányítások, nem fedik a falunevet. */
+@media (max-width:550px){.appTop{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 0}.brand h1{font-size:29px;line-height:1.04}.topBtns{max-width:none;width:100%;justify-content:flex-start;gap:5px}.topBtns .btn{font-size:10px;padding:7px 9px;border-radius:10px}.brand .eyebrow{letter-spacing:1.1px}.questNote{right:7px;bottom:80px;max-width:190px}}
+/* Hópihefalva – önálló, kattintható Varázskönyvtár */
+.libraryPin{background:linear-gradient(145deg,#604875,#36283c);border-color:#f0d7a1;color:#ffefc0;min-width:59px;box-shadow:0 6px 24px #29182b80,0 0 16px #f4d99e90}
+.libraryPin .pinIcon{font-size:23px}
+#libraryBackdrop{z-index:75;background:#091320d9;backdrop-filter:blur(8px)}
+.libraryModal{width:min(1020px,96vw);height:min(91vh,900px);max-height:91vh;overflow:hidden;border:5px solid #cfa767;border-radius:26px;background:#1c2335;color:#f8eedb;box-shadow:0 28px 90px #000b;display:flex;flex-direction:column}
+.libraryTop{padding:14px 20px;display:flex;gap:14px;align-items:center;background:linear-gradient(125deg,#2c2d40,#4c3441 62%,#242f42);border-bottom:2px solid #c7a670;color:#fff4db}
+.libraryTop .libraryMark{font-size:34px;filter:drop-shadow(0 3px 4px #0005)}
+.libraryTop h2{font:normal clamp(23px,3vw,34px) Georgia,serif;margin:1px 0 3px}.libraryTop small{display:block;color:#ecd1a3;font-size:12px;letter-spacing:1.1px}.libraryTop .libraryClose{margin-left:auto;background:#fff2dc1c;border:1px solid #ffebcb70;color:#fff5da;border-radius:50%;min-width:40px;height:40px;font-size:25px}
+.libraryContents{flex:1;min-height:0;overflow-y:auto;position:relative;background:radial-gradient(ellipse at 50% 12%,#9a65402b,transparent 58%),linear-gradient(180deg,#313041 0%,#242d3e 68%,#1b2433 100%);scroll-behavior:smooth}
+.libraryArch{pointer-events:none;position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);width:80%;height:230px;border:12px solid #e5cda10d;border-radius:50% 50% 0 0}
+.libraryHeader{text-align:center;margin:15px auto 10px;padding:8px 14px;max-width:680px}.libraryHeader .lights{color:#f3d9a3;font-size:20px;letter-spacing:10px;text-shadow:0 0 13px #ffe2a5}.libraryHeader p{margin:8px 0 0;color:#e8e3d7;line-height:1.55;font-size:15px}
+.librarySearchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px clamp(15px,4vw,36px) 10px}.librarySearchRow label{font-size:14px;color:#edcf95}.librarySearchRow input{border:1px solid #d5b980;background:#fdf4e7;border-radius:10px;padding:10px 12px;color:#2d3440;font-size:15px;min-width:200px;max-width:100%}.libraryCount{font-size:13px;color:#d9dccf}
+.libraryShelf{padding:6px clamp(14px,4vw,34px) 28px}.libraryRack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px 9px;margin:9px 0 21px;padding:18px 14px 17px;border-radius:15px 15px 4px 4px;background:linear-gradient(#493a3a22 0 87%,#886143 88%,#4c302d 100%);box-shadow:inset 0 0 0 1px #b58b5e66,0 9px 4px -3px #0f1724a8}
+.libraryBook{position:relative;border:1px solid #f5dabd57;border-left:12px solid #0006;min-height:172px;padding:14px 6px 10px;border-radius:5px 11px 7px 5px;background:linear-gradient(105deg,#0d1d2c50,transparent 26%,#ffffff18 69%,#0004),var(--bookColor);color:#fff7e6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;box-shadow:2px 6px 6px #0007,inset -4px 0 0 #0002,inset 0 0 0 2px #f9e1aa46;transition:transform .2s,box-shadow .2s;font-family:Georgia,serif;min-width:0;text-shadow:0 2px 2px #000a}.libraryBook:hover,.libraryBook:focus-visible{transform:translateY(-13px) rotate(-1deg);box-shadow:4px 18px 15px #0008,inset 0 0 0 2px #f9e1aa80;z-index:1}.libraryBook .bookOrn{font-size:31px;filter:drop-shadow(0 2px 2px #0008)}.libraryBook .bookTitle{font-size:clamp(12px,1.35vw,15px);line-height:1.24;font-weight:bold;max-width:100%;overflow-wrap:break-word}.libraryBook .bookAuthor{font:normal 11px/1.2 'Trebuchet MS',Arial,sans-serif;opacity:.87;max-width:100%;overflow-wrap:break-word}.libraryBook.read:after{content:'✓';position:absolute;right:5px;top:3px;color:#315548;background:#e4ffdd;border-radius:100%;width:19px;height:19px;font:800 13px/19px Arial}
+.libraryEmpty{color:#f8eaca;text-align:center;padding:35px;font-size:17px}
+.libraryFoot{padding:8px 16px 14px;text-align:center;background:#171e2b;color:#e8d8b8;border-top:1px solid #b7925e55;font-size:12px;line-height:1.5}
+.libraryReader{display:none;margin:17px auto 22px;padding:0 clamp(12px,3vw,30px);max-width:900px}.libraryReader.visible{display:block}.libBack{border:1px solid #d9c18c;background:#3d4d56;color:white;border-radius:12px;font-size:13px;padding:10px 13px;margin:0 0 14px}.openTome{display:grid;grid-template-columns:1fr 1fr;gap:0;filter:drop-shadow(8px 12px 9px #0c0a146e);min-height:310px;perspective:900px}.openTome .leaf{padding:25px clamp(14px,3vw,32px);background:#fffaf0;color:#253943;position:relative;min-width:0}.openTome .leaf:first-child{border-radius:8px 0 0 13px;background:linear-gradient(90deg,#e1ca9f 0,#f6ead7 9%,#fff5e3 100%);border-right:2px solid #c1a678}.openTome .leaf:last-child{border-radius:0 8px 13px 0;background:linear-gradient(90deg,#dfcba6 0,#fffaf0 8%,#fff9ed 100%)}.openTome .leaf h3{margin:5px 0 10px;font:normal clamp(21px,3vw,34px) Georgia,serif;color:#3b4b55}.leaf .bigBookIcon{font-size:74px;text-align:center;margin:20px auto}.leaf small{color:#8a7047;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}.leaf p{line-height:1.66;font-size:16px}.readerTask{background:#f3e7d4;border-left:4px solid #b28852;border-radius:7px;padding:13px 14px;margin:16px 0}.readerSource{margin-top:9px;font-size:12px;color:#695c4e}.readerActions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin:18px auto 2px}.readerActions a,.readerActions button{border:0;border-radius:11px;background:#39695f;color:#fffaf0;padding:13px 16px;text-decoration:none;font-size:14px;font-weight:800}.readerActions .markRead{background:#83543a}.readerHint{color:#e5decf;font-size:13px;line-height:1.5;margin:13px 0}
+@media(max-width:780px){.libraryRack{grid-template-columns:repeat(4,minmax(0,1fr))}.libraryBook{min-height:160px}}
+@media(max-width:550px){.libraryModal{width:98vw;height:94vh;max-height:94vh;border-width:3px}.libraryTop{padding:10px 12px}.libraryTop .libraryMark{font-size:24px}.libraryTop small{font-size:10px}.libraryRack{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 7px;gap:8px}.libraryBook{min-height:146px;padding:10px 4px 5px;border-left-width:7px}.libraryBook .bookOrn{font-size:25px}.libraryBook .bookTitle{font-size:12px}.librarySearchRow input{width:100%;min-width:0}.openTome{grid-template-columns:1fr}.openTome .leaf:first-child{border-radius:8px 8px 0 0;border-right:none;border-bottom:1px solid #c1a678}.openTome .leaf:last-child{border-radius:0 0 8px 8px}.leaf .bigBookIcon{font-size:43px;margin:10px 0}}
+@media(prefers-reduced-motion:reduce){.libraryBook{transition:none}.libraryBook:hover{transform:none}}
+
+
+/* Hópihefalva téli Hangversenyterme — önálló, akadálymentes színpad és műsorválasztó */
+.concertPin{background:linear-gradient(145deg,#8b4e36,#472b49);border-color:#f7d99f;color:#fff4d3;min-width:59px;box-shadow:0 6px 24px #25172891,0 0 16px #f4d99e90}
+.concertPin .pinIcon{font-size:23px}
+#concertBackdrop{z-index:78;background:#080e1bdf;backdrop-filter:blur(8px)}
+.concertModal{width:min(1060px,97vw);height:min(93vh,900px);max-height:93vh;border:5px solid #d5af74;border-radius:26px;background:#1a2030;color:#fcefd7;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 28px 90px #000b}
+.concertTop{background:linear-gradient(110deg,#3b273a,#763c48 58%,#342b47);border-bottom:2px solid #eccb8e;padding:15px 20px;display:flex;align-items:center;gap:14px}
+.concertTop .emblem{font-size:35px}.concertTop h2{font:normal clamp(23px,3vw,34px) Georgia,serif;margin:3px 0}.concertTop small{display:block;color:#ffdea6;font-size:12px;letter-spacing:1px}.concertClose{margin-left:auto;background:#ffffff1a;border:1px solid #ffe4af80;color:white;font-size:26px;width:42px;height:42px;border-radius:50%}
+.concertContents{overflow-y:auto;min-height:0;flex:1;background:radial-gradient(ellipse at 50% 0%,#8d64385c,transparent 58%),linear-gradient(180deg,#28283b,#161c2e);padding:19px clamp(13px,3vw,28px) 25px}
+.concertIntro{text-align:center;font-size:15px;line-height:1.55;color:#f2e9db;max-width:760px;margin:0 auto 15px}
+.concertStage{position:relative;overflow:hidden;isolation:isolate;border:9px solid #b88d5b;border-radius:24px 24px 13px 13px;min-height:255px;background:radial-gradient(ellipse at 50% 34%,#b5a29b 0%,#424965 36%,#1a2639 77%);box-shadow:inset 0 0 0 3px #f7d59d55,0 10px 24px #09091280}
+.concertStage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 31% 5%,#fff5ceaa,transparent 37%),radial-gradient(ellipse at 69% 5%,#fff5ce88,transparent 37%);opacity:.80;pointer-events:none}
+.concertCurtain{position:absolute;top:0;bottom:0;width:17%;background:repeating-linear-gradient(90deg,#721d34 0 11px,#a33144 12px 23px,#6c1a32 24px 35px);box-shadow:inset 0 0 15px #1a0717aa;z-index:2}.concertCurtain.left{left:0;border-right:9px solid #ddad685c}.concertCurtain.right{right:0;border-left:9px solid #ddad685c}
+.concertValance{position:absolute;top:0;left:0;right:0;height:35px;background:repeating-radial-gradient(ellipse at 17px -2px,#b33d4b 0 11px,#6d192e 12px 23px);border-bottom:4px solid #d5b477;z-index:3}
+.concertChandelier{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;font-size:42px;filter:drop-shadow(0 0 13px #ffe0aa)}
+.concertCurtainLabel{position:absolute;top:67px;left:50%;transform:translateX(-50%);font:normal clamp(17px,2.4vw,27px) Georgia,serif;color:#fff2c6;text-shadow:0 3px 8px #000,0 0 15px #eed58a;white-space:nowrap;z-index:4;text-align:center}
+.concertNotes{position:absolute;inset:0;pointer-events:none;z-index:2}.concertNotes span{position:absolute;font-size:clamp(23px,3vw,41px);color:#f3db9a;text-shadow:0 0 20px #f9d99180;animation:musicalFloat 5s ease-in-out infinite alternate}.concertNotes span:nth-child(1){left:25%;top:58%}.concertNotes span:nth-child(2){left:38%;top:31%;animation-delay:-2s}.concertNotes span:nth-child(3){right:31%;top:55%;animation-delay:-1s}.concertNotes span:nth-child(4){right:24%;top:28%;animation-delay:-3.2s}
+@keyframes musicalFloat{from{transform:translateY(6px) rotate(-8deg);opacity:.6}to{transform:translateY(-13px) rotate(12deg);opacity:1}}
+.concertSpot{position:absolute;top:18px;height:180px;width:115px;filter:blur(4px);opacity:.45;clip-path:polygon(48% 0%,52% 0%,100% 100%,0 100%);background:linear-gradient(#fffad8,#ffdda500);z-index:1}.concertSpot.one{left:22%;transform:rotate(11deg)}.concertSpot.two{right:22%;transform:rotate(-11deg)}.concertStage.sparkle .concertSpot{opacity:.9}.concertStage.sparkle .concertNotes span{color:#fff3b7;filter:drop-shadow(0 0 9px #ffe0b0)}
+.concertPlatform{position:absolute;bottom:0;left:14%;right:14%;height:64px;background:linear-gradient(#966b53,#633e39 26%,#34222c);border-top:5px solid #d9b477;z-index:2}
+.concertPerformers{position:absolute;bottom:48px;left:23%;right:23%;display:flex;align-items:end;justify-content:center;gap:clamp(14px,4vw,42px);z-index:4;font-size:clamp(30px,5vw,58px);filter:drop-shadow(0 5px 3px #0005)}
+.concertPerformers span:nth-child(2){font-size:clamp(42px,6.5vw,74px)}
+.concertProgramTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:19px 2px 12px}.concertProgramTop h3{margin:0;font:normal 23px Georgia,serif;color:#ffdeb1}.concertProgramTop small{color:#dbc9aa}
+.concertProgram{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.concertSong{display:flex;gap:12px;align-items:center;text-align:left;background:#f7efdf;border:2px solid #d7bc91;border-radius:13px;color:#30424c;padding:12px;min-height:93px;cursor:pointer;box-shadow:0 4px 12px #0003}.concertSong:hover,.concertSong:focus-visible{background:#fffaef;border-color:#fff0ac}.concertSong.active{border:3px solid #d2a55b;background:#fffcf2}.concertSong .disc{font-size:31px;flex:none}.concertSong strong{font-size:15px;display:block;line-height:1.3}.concertSong small{color:#61707a;font-size:12px;display:block;margin-top:3px}.concertSong .tick{margin-left:auto;font-size:20px;color:#4b856c;font-weight:800}
+.concertDetails{margin:16px 0 4px;padding:17px;border-radius:15px;border:2px solid #d8b986;background:linear-gradient(115deg,#fff8eb,#f0e2c9);color:#31484b}.concertDetails h3{font:normal 25px Georgia,serif;margin:0 0 7px}.concertDetails p{font-size:14px;line-height:1.6;margin:7px 0}.concertMission{background:#e3eee9;border-left:4px solid #608c80;padding:10px 14px;border-radius:6px;margin:13px 0;font-size:14px;line-height:1.6}.concertActions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 1px}.concertActions a,.concertActions button{border:0;border-radius:11px;padding:12px 14px;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}.concertGo{background:#32685c;color:#fffaf0}.concertSeen{background:#ab6c40;color:#fff7e7}.concertLights{background:#483f59;color:#fff7e7}
+.concertFooter{text-align:center;font-size:12px;line-height:1.5;color:#e8d1ad;background:#1a192a;padding:9px 14px;border-top:1px solid #e8c78b5c}
+@media(max-width:720px){.concertProgram{grid-template-columns:1fr}.concertModal{width:98vw;height:94vh;max-height:94vh;border-width:3px}.concertTop{padding:10px 12px}.concertTop .emblem{font-size:26px}.concertStage{min-height:210px}.concertCurtainLabel{top:58px}.concertPerformers{bottom:42px}.concertDetails{padding:13px}.concertContents{padding:12px 10px 18px}}
+@media(prefers-reduced-motion:reduce){.concertNotes span{animation:none}}
+
+</style></head>
+<body><canvas id="scene" aria-label="Bejárható karácsonyi falu – világos, színes nézet"></canvas><div class="skyMoon" aria-hidden="true"></div><canvas id="weather" aria-hidden="true"></canvas><div class="vignette"></div><div class="markers" id="markers"></div><div class="crosshair" id="crosshair">✦</div>
+<header class="appTop"><div class="brand"><div class="eyebrow">✦ Varázslatos adventi kaland ✦</div><h1>Hópihefalva</h1><p>Ódon varázslóházak, havas utcák • könyvtár, mozi és hangversenyterem</p></div><div class="topBtns"><button class="btn" id="concertTopBtn" title="Varázslatos hangversenyterem, 7 téli dal és videó">🎼 Hangversenyterem</button><button class="btn" id="libraryTopBtn" title="A 11 téli mese varázskönyvtára">📚 Könyvtár</button><button class="btn" id="owlTop" title="Titkosírásos levél és olvasókaland">🦉 Bagolyposta</button><button class="btn" id="lightBtn" title="Világos nappali vagy aranyló alkonyati fény">🌤 Téli nappal</button><button class="btn" id="snowBtn">❄ Hóesés</button><button class="btn" id="settingsBtn">⚙ Tanítói mód</button><button class="btn" id="fullscreenBtn">⛶ Teljes képernyő</button></div></header>
+<div class="secretMarkers" id="secretMarkers"><button id="owlPin" class="secretPin" title="Bagolyposta – magyaros küldetés" aria-label="Bagolyposta megnyitása"><span class="pinIcon">🦉</span><small>LEVÉL</small></button><button id="gatePin" class="secretPin" title="Titkos átjáró a varázspincéhez" aria-label="Titkos átjáró megnyitása"><span class="pinIcon">🗝️</span><small>ÁTJÁRÓ</small></button><button id="libraryPin" class="secretPin libraryPin" title="Varázskönyvtár – 11 téli mese" aria-label="Varázskönyvtár megnyitása"><span class="pinIcon">📚</span><small>KÖNYVTÁR</small></button><button id="concertPin" class="secretPin concertPin" title="Hangversenyterem – téli dalok és videók" aria-label="Hangversenyterem megnyitása"><span class="pinIcon">🎼</span><small>KONCERT</small></button></div><div class="nearby" id="nearby"></div><div class="toast" id="toast"></div>
+<button class="sidebarToggle" id="sidebarToggle" aria-label="Adventi házak listája">❖ 24 ADVENTI AJTÓ</button>
+<aside class="sidebar closed" id="sidebar"><h2>Az adventi ajtók</h2><p>Ugorj egy házhoz, vagy nyisd meg a feladatát!</p><div class="dayGrid" id="dayGrid"></div><div class="progress">Felfedezett házak: <strong id="progressText">0 / 24</strong><div class="bar"><span id="progressBar"></span></div></div><div class="sidebarFoot">💡 Egy ház száma megnyitható közvetlenül is. Adventi zár a tanítói beállításokban.</div></aside>
+<div class="controls" id="controls"><button class="ctrl forward" data-key="w" aria-label="Előre">▲</button><button class="ctrl left" data-key="a" aria-label="Balra">◀</button><button class="ctrl back" data-key="s" aria-label="Hátra">▼</button><button class="ctrl right" data-key="d" aria-label="Jobbra">▶</button></div>
+<div class="questNote" id="questNote">🦉 A főtéren levelet hoz a bagoly. A régi kőkapu titkot rejt… A varázskönyvtár mesékkel, a hangversenyterem pedig téli dalokkal vár!</div><div class="viewToolbar"><button class="btn gold" id="walkBtn">🚶 Séta a faluban</button><button class="btn" id="birdBtn">✧ Madártávlat</button><span class="separator"></span><button class="btn" id="openNearBtn">🚪 Ajtó nyitása (E)</button><span class="hint" id="hint">Egérrel körülnézés • W A S D: séta • E: belépés</span></div>
+<div class="backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><div class="modalHead"><div class="modalNo" id="modalNumber">1</div><div><div class="modalLabel" id="modalType">ADVENTI KÜLDETÉS</div><h2 id="modalHeading">Adventi titok</h2></div><button class="close" id="modalClose" aria-label="Bezárás">×</button></div><div class="modalBody"><p class="intro" id="modalText"></p><div class="poem" id="poem" hidden></div><div id="filmHolder"></div><div id="videoHolder"></div><div class="question" id="modalQuestion"></div><div class="answer" id="modalAnswer" hidden></div></div><div class="modalBtns"><button id="revealBtn" class="secondary">💡 Megoldás / ötlet</button><button id="completeBtn">✓ Teljesítettem</button><button id="nextBtn" class="secondary">Következő ajtó →</button></div></div></div>
+<div class="backdrop" id="secretBackdrop" aria-hidden="true"><section class="questModal" role="dialog" aria-modal="true" aria-labelledby="secretHeading"><div class="questTop"><span style="font-size:34px" id="secretEmoji">🦉</span><div><h2 id="secretHeading">Bagolyposta</h2><p>Új felfedeznivalók • magyar nyelv és irodalom • 2. osztály</p></div><button id="secretClose" class="questClose" aria-label="A kaland bezárása">×</button></div><nav class="questTabs" id="questTabs" aria-label="Varázskalandok"></nav><div class="questBody" id="secretBody"></div></section></div>
+<div class="backdrop" id="libraryBackdrop" aria-hidden="true"><section class="libraryModal" role="dialog" aria-modal="true" aria-labelledby="libraryHeading"><div class="libraryTop"><span class="libraryMark" aria-hidden="true">📚🕯️</span><div><small>✦ Hópihefalva olvasókuckója ✦</small><h2 id="libraryHeading">A Varázskönyvtár</h2></div><button id="libraryClose" class="libraryClose" aria-label="A könyvtár bezárása">×</button></div><div class="libraryContents" id="libraryContents"><div class="libraryArch"></div><div id="libraryHome"><div class="libraryHeader"><div class="lights">✦ ✧ ✦ ✧ ✦</div><p>Válassz egy színes könyvet a polcról! Mindegyik másik téli mesét őriz. A teljes történetet az eredeti mesegyűjteményben olvashatod el.</p></div><div class="librarySearchRow"><label for="librarySearch">🔎 Keress címet vagy szerzőt!</label><input id="librarySearch" type="search" placeholder="Például: hóember, kesztyű…" autocomplete="off"><span class="libraryCount" id="libraryCount">0 / 11 mese elolvasva</span></div><div class="libraryShelf" id="libraryShelf"></div></div><div class="libraryReader" id="libraryReader"></div></div><div class="libraryFoot">🦉 A mesék forrása: Játsszunk együtt! – Téli mesék. Az olvasás szabadon választható, a kis feladatok csak játékos ötletek.</div></section></div>
+
+<div class="backdrop" id="concertBackdrop" aria-hidden="true"><section class="concertModal" role="dialog" aria-modal="true" aria-labelledby="concertHeading">
+ <div class="concertTop"><span class="emblem" aria-hidden="true">🎼🕯️</span><div><small>✦ Hópihefalva zenés varázslatai ✦</small><h2 id="concertHeading">A Téli Hangversenyterem</h2></div><button id="concertClose" class="concertClose" aria-label="Hangversenyterem bezárása">×</button></div>
+ <div class="concertContents"><p class="concertIntro">Válassz egy téli dalt vagy videót az ünnepi műsorból! Hallgathatod csak az öröméért is, vagy kipróbálhatod a választható zenei küldetést.</p>
+  <div class="concertStage" id="concertStage" aria-label="Kivilágított karácsonyi hangversenyszínpad"><div class="concertSpot one"></div><div class="concertSpot two"></div><div class="concertCurtain left"></div><div class="concertCurtain right"></div><div class="concertValance"></div><div class="concertChandelier">✨</div><div class="concertCurtainLabel">✧ A mai koncert ✧</div><div class="concertNotes"><span>♪</span><span>♫</span><span>♬</span><span>♩</span></div><div class="concertPlatform"></div><div class="concertPerformers"><span>🎻</span><span id="concertStageIcon">☃️</span><span>🎺</span></div></div>
+  <div class="concertProgramTop"><h3>🎟️ Mai műsor</h3><small id="concertProgress">0 / 7 meghallgatva</small></div><div id="concertProgram" class="concertProgram"></div><div id="concertDetails" class="concertDetails" aria-live="polite"></div>
+ </div><div class="concertFooter">🎶 A zenék és videók saját alkotóik YouTube-csatornáján, külön lapon nyílnak meg. Internetkapcsolat szükséges.</div>
+</section></div>
+<div class="backdrop" id="settingsBackdrop" aria-hidden="true"><div class="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><h2 id="settingsTitle">⚙ Tanítói beállítások</h2><p>Az előnézetben minden ajtó szabadon nyitható. A két filmes házikó mesemozis linkjét is lecserélheted.</p><div class="settingRow"><div><label for="dateLock">Napok feloldása decemberben</label><small>Csak december 1–24. között, az aktuális napig nyitja a házakat.</small></div><input type="checkbox" id="dateLock"></div><div class="settingRow"><div><label for="snowSetting">Hóesés</label><small>Gyengébb gépeken kikapcsolható.</small></div><input type="checkbox" id="snowSetting" checked></div><label for="videoUrl16">16. házikó – Barátság és elfogadás</label><input id="videoUrl16" type="url"><label for="videoUrl22">22. házikó – Karácsonyi film</label><input id="videoUrl22" type="url"><div class="settingsActions"><button id="saveVideos">Videólinkek mentése</button><button id="clearProgress" class="secondary">Haladás törlése</button><button id="settingsClose" class="secondary">Bezárás</button></div><p id="settingsMessage" role="status"></p></div></div>
+<script>
+'use strict';
+const activities = [
+  {
+    "title": "A mézeskalácsos pult",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "A manóbüfében reggel 16 mézeskalács sült, délután még 12. Hány mézeskalács készült összesen?",
+    "question": "Művelet: 16 + 12 = ?\nSegítség: Először a tízeseket, majd az egyeseket add össze.",
+    "answer": "Helyes eredmény: 28"
+  },
+  {
+    "title": "A hópehely titka",
+    "kind": "Karácsonyi vers",
+    "icon": "📜",
+    "text": "Olvasd el a verset, majd beszélgessetek róla!",
+    "poem": "Ablakunkra hópihe száll,\ncsengőhangú tél muzsikál.\nFényes csillag fenn ragyog,\nhozzád békés estét hoz.",
+    "question": "Olvasd fel szépen, majd keresd meg a versben a tél hangját!",
+    "answer": "Nyitott végű, szóbeli feladat."
+  },
+  {
+    "title": "A szaloncukros kosár",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "A manóknak 35 szaloncukruk volt. A vendégek 18-at megvásároltak. Hány szaloncukor maradt?",
+    "question": "Művelet: 35 − 18 = ?\nSegítség: Vonj ki előbb 10-et, majd 8-at.",
+    "answer": "Helyes eredmény: 17"
+  },
+  {
+    "title": "Az elveszett csillag",
+    "kind": "Néma minifilm",
+    "icon": "🎬",
+    "film": "star",
+    "text": "Nézd meg a rövid, hang nélküli, animált mesét!",
+    "question": "Nézd meg a hang nélküli kis történetet! Hová érkezett a csillag?",
+    "answer": "Fogalmazd meg a saját megfigyeléseidet!"
+  },
+  {
+    "title": "Három tálca finomság",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "Az első tálcán 9 linzer, a másodikon 8 pogácsa, a harmadikon 7 mézeskalács van. Hány sütemény ez összesen?",
+    "question": "Művelet: 9 + 8 + 7 = ?",
+    "answer": "Helyes eredmény: 24"
+  },
+  {
+    "title": "A Mikulás titkos jócselekedete",
+    "kind": "Adventi küldetés",
+    "icon": "💛",
+    "text": "Válassz valakit az osztályban, akinek ma kedvességet ajándékozol!\n\n• Mondj neki valami igazán kedveset.\n• Segíts neki valamiben anélkül, hogy kérné.\n• Este gondold végig: milyen érzés volt?",
+    "question": "Próbáld ki, és meséld el, hogyan sikerült!",
+    "answer": "Bármilyen kedves, önálló megoldás értékes."
+  },
+  {
+    "title": "Hiányzó csomagok",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "A Mikulás 30 ajándékot készít elő. Már 14-et betett a zsákba. Mennyit kell még betennie?",
+    "question": "Művelet: 14 + □ = 30\nSegítség: Gondolj a 30 és a 14 különbségére.",
+    "answer": "Helyes eredmény: 16"
+  },
+  {
+    "title": "Kicsi fény",
+    "kind": "Karácsonyi vers",
+    "icon": "📜",
+    "text": "Olvasd el a verset, majd beszélgessetek róla!",
+    "poem": "Apró mécses lángja rezdül,\ncsendes este kint a kertben.\nEgy jó szó is így világít,\nszívből szívbe fényt szállít.",
+    "question": "Szerinted miért hasonlítja a vers a kedves szót a fényhez?",
+    "answer": "Nyitott végű, szóbeli feladat."
+  },
+  {
+    "title": "Manók munkában",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "Négy manó dolgozik a műhelyben. Mindegyikük 5 kisautót készít. Hány kisautó készül összesen?",
+    "question": "Művelet: 4 × 5 = ?\nSegítség: Számold össze a négy ötöst: 5 + 5 + 5 + 5.",
+    "answer": "Helyes eredmény: 20"
+  },
+  {
+    "title": "Hóember és a sál",
+    "kind": "Néma minifilm",
+    "icon": "🎬",
+    "film": "snow",
+    "text": "Nézd meg a rövid, hang nélküli, animált mesét!",
+    "question": "Figyeld meg a néma történetet! Mitől lesz boldog a hóember?",
+    "answer": "Fogalmazd meg a saját megfigyeléseidet!"
+  },
+  {
+    "title": "Répa a rénszarvasoknak",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "32 répát készítettek elő. Reggel 9, este 8 répát ettek meg a rénszarvasok. Hány maradt?",
+    "question": "Művelet: 32 − 9 − 8 = ?\nSegítség: Két lépésben is számolhatsz.",
+    "answer": "Helyes eredmény: 15"
+  },
+  {
+    "title": "Karácsonyi hangvadászat",
+    "kind": "Adventi küldetés",
+    "icon": "💛",
+    "text": "Csukd be egy pillanatra a szemed, és figyelj a környezetedre!\n\n• Nevezz meg három hangot, amit hallottál.\n• Találj ki egy új, vidám karácsonyi hangot.\n• Próbáljátok megszólaltatni a hangot együtt az osztállyal.",
+    "question": "Próbáld ki, és meséld el, hogyan sikerült!",
+    "answer": "Bármilyen kedves, önálló megoldás értékes."
+  },
+  {
+    "title": "Csomagoló manók",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "Három manó egyenként 6 ajándékdobozt csomagol be. Hány doboz készül el?",
+    "question": "Művelet: 3 × 6 = ?\nSegítség: 6 + 6 + 6 = ?",
+    "answer": "Helyes eredmény: 18"
+  },
+  {
+    "title": "Mézeskalácsillat",
+    "kind": "Karácsonyi vers",
+    "icon": "📜",
+    "text": "Olvasd el a verset, majd beszélgessetek róla!",
+    "poem": "Fahéjillat száll a házban,\nmosoly bújik a kabátban.\nSül a csillag, sül a szív,\nmindenkit egy asztal hív.",
+    "question": "Melyik két érzékszervünkre utal a vers?",
+    "answer": "Nyitott végű, szóbeli feladat."
+  },
+  {
+    "title": "Igazságos osztozkodás",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "A manóbüfében 24 kekszet 4 gyerek között egyformán osztanak el. Hány kekszet kap egy gyerek?",
+    "question": "Művelet: 24 : 4 = ?",
+    "answer": "Helyes eredmény: 6"
+  },
+  {
+    "title": "A vándorló ajándék",
+    "kind": "Néma minifilm",
+    "icon": "🎬",
+    "film": "gift",
+    "text": "Nézd meg a rövid, hang nélküli, animált mesét!\n\n🎥 A második kisfilm a barátság és elfogadás témájához kapcsolódik.",
+    "question": "Figyeld meg a néma történetet! Mi történik az ajándékkal az út végén?",
+    "answer": "Fogalmazd meg a saját megfigyeléseidet!"
+  },
+  {
+    "title": "A díszes karácsonyfa",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "A fán 21 piros és 13 arany gömb lóg. Ebből 9-et másik fára visznek. Hány gömb marad?",
+    "question": "Művelet: 21 + 13 − 9 = ?\nSegítség: Először add össze a gömböket, azután vond ki a 9-et.",
+    "answer": "Helyes eredmény: 25"
+  },
+  {
+    "title": "A láthatatlan ajándék",
+    "kind": "Adventi küldetés",
+    "icon": "💛",
+    "text": "Készíts olyan ajándékot, amelyet nem lehet becsomagolni!\n\n• Találj ki három ajándékot: például segítség, mosoly vagy közös játék.\n• Rajzold le az egyiket egy papírra.\n• Meséld el, kinek és miért adnád!",
+    "question": "Próbáld ki, és meséld el, hogyan sikerült!",
+    "answer": "Bármilyen kedves, önálló megoldás értékes."
+  },
+  {
+    "title": "Levél a Mikulásnak",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "40 levél érkezett a Mikulás postaládájába. A manók már 17-et elolvastak. Hány levél vár még rájuk?",
+    "question": "Művelet: 40 − 17 = ?\nSegítség: 40 − 10 = 30, majd még 7-et vonj ki.",
+    "answer": "Helyes eredmény: 23"
+  },
+  {
+    "title": "Karácsonyi kívánság",
+    "kind": "Karácsonyi vers",
+    "icon": "📜",
+    "text": "Olvasd el a verset, majd beszélgessetek róla!",
+    "poem": "Legyen minden ablak fényes,\nminden szó ma szelíd, békés.\nHópihe hull csendesen,\nlegyen öröm mindenkiben.",
+    "question": "Fogalmazz meg egy kedves, saját karácsonyi kívánságot!",
+    "answer": "Nyitott végű, szóbeli feladat."
+  },
+  {
+    "title": "Az ünnepi vásár",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "Lili manó 18 pontért finomságot vásárolt, Miron manó 12 pontért. Együtt visszakaptak 6 pontot kedvezményként. Mennyi pontot fizettek?",
+    "question": "Művelet: 18 + 12 − 6 = ?\nSegítség: Először a két vásárlást add össze.",
+    "answer": "Helyes eredmény: 24"
+  },
+  {
+    "title": "Fény gyúl a faluban",
+    "kind": "Néma minifilm",
+    "icon": "🎬",
+    "film": "lights",
+    "text": "Nézd meg a rövid, hang nélküli, animált mesét!\n\n🎥 A második kisfilm karácsonyi történet az odafigyelésről.",
+    "question": "Nézd végig a néma animációt! Hány házikóban gyullad fel a fény?",
+    "answer": "Fogalmazd meg a saját megfigyeléseidet!"
+  },
+  {
+    "title": "A titkos szorzat",
+    "kind": "Matematika",
+    "icon": "🧩",
+    "text": "Lili manó 15 szaloncukrot egyformán oszt el 3 kis kosárba. Hány szaloncukor kerül egy kosárba?",
+    "question": "Művelet: 3 × □ = 15\nSegítség: Három egyforma csoportban gondolkodj.",
+    "answer": "Helyes eredmény: 5"
+  },
+  {
+    "title": "A szeretet fénye",
+    "kind": "Adventi küldetés",
+    "icon": "💛",
+    "text": "Megérkeztél Hópihefalva legutolsó házikójához! 🎄\n\n• Írj vagy rajzolj egy kedves üzenetet valakinek.\n• Olvasd fel, vagy ajándékozd oda neki.\n• Kívánj valami szépet az egész osztályodnak!",
+    "question": "Próbáld ki, és meséld el, hogyan sikerült!",
+    "answer": "Bármilyen kedves, önálló megoldás értékes."
+  }
+];
+function filmSVG(kind){const tree=`<path d="M72 180l-33 0 24-37-15 0 21-33-10 0 17-28 17 28-10 0 21 33-15 0 24 37z" fill="#245f50" stroke="#165247" stroke-width="3"/><rect x="72" y="180" width="9" height="20" fill="#87634a"/><path d="M61 140l15 3m-17 19l17 4m15-27l-11 5" fill="none" stroke="#c5ede5" stroke-width="5" opacity=".55"/>`;
+const house=`<rect x="380" y="92" width="132" height="102" rx="5" fill="#d5a379"/><path d="M361 104l84-74 88 74z" fill="#b74d56"/><path d="M365 104l80-69 84 69" fill="none" stroke="#fff4e3" stroke-width="12" stroke-linejoin="round"/><rect x="435" y="140" width="36" height="54" rx="4" fill="#7b5541"/><circle cx="462" cy="164" r="3" fill="#fcd68a"/><rect x="390" y="117" width="26" height="27" rx="4" fill="#ffd57d" stroke="#fff7c0" stroke-width="4"/>`;
+const snow=`<path d="M0 183Q105 159 203 183T415 181T560 184v45H0Z" fill="#f2f7f4"/><path d="M0 195Q95 177 205 194T445 193T560 199" fill="none" stroke="#cee2ef" stroke-width="3"/>`;
+const stars=`<g class="twinkle" fill="#fff9d1"><circle cx="125" cy="26" r="3"/><circle cx="247" cy="59" r="4"/><circle cx="331" cy="24" r="3"/><path d="M490 25l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>`;
+let subject='';if(kind==='gift')subject=`<g class="move"><rect x="174" y="142" width="56" height="43" rx="5" fill="#bf4557" stroke="#86293c" stroke-width="2"/><rect x="195" y="142" width="11" height="43" fill="#fcd789"/><rect x="172" y="158" width="60" height="9" fill="#fcd789"/><path d="M199 143q-31-27-24-34t26 30q12-36 24-29t-24 34" stroke="#fcd789" stroke-width="5" fill="none"/></g>`;if(kind==='lights')subject=`<g class="glow"><circle cx="402" cy="126" r="21" fill="#ffe8a0" opacity=".65"/><circle cx="402" cy="126" r="7" fill="#ffecb8"/><circle cx="91" cy="118" r="8" fill="#e6d64e"/><circle cx="62" cy="166" r="8" fill="#e6a14e"/><circle cx="112" cy="165" r="8" fill="#e6a14e"/></g>`;if(kind==='snow')subject=`<g aria-label="Hóember, aki egy piros sálnak örül">
+<!-- A havas jelenetben jól látható, teljes hóember. -->
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M213 150l-39-22m39 24l-37 8m93-12l34-29m-33 33l40 6" fill="none" stroke="#7c5845" stroke-width="5"/>
+<ellipse cx="243" cy="174" rx="33" ry="34" fill="#e8f1f8" stroke="#97baca" stroke-width="3"/>
+<path d="M223 190q19 15 37 0" fill="none" stroke="#d5e6f1" stroke-width="4"/>
+<circle cx="246" cy="169" r="3.8" fill="#4f5761"/><circle cx="246" cy="185" r="3.8" fill="#4f5761"/>
+<circle cx="242" cy="112" r="26" fill="#f8fdff" stroke="#92b5c8" stroke-width="3"/>
+<path d="M225 94h36l-4-23h-28z" fill="#31475b" stroke="#23394a" stroke-width="3"/>
+<path d="M219 95h48" stroke="#263b4e" stroke-width="6"/>
+<path d="M234 113v1m17-1v1" stroke="#3b4650" stroke-width="5"/>
+<path d="M242 118l28 6-27 4z" fill="#ed9250" stroke="#d37036" stroke-width="1.5"/>
+<path class="snowman-grin" d="M232 129q11 13 22-1" fill="none" stroke="#8c5a50" stroke-width="3.6"/>
+<circle class="snowman-grin" cx="222" cy="121" r="4" fill="#eeadac" opacity=".8"/>
+<circle class="snowman-grin" cx="257" cy="121" r="4" fill="#eeadac" opacity=".8"/>
+</g>
+<!-- A sál a hóember nyakához érkezik; ettől mosolyodik el. -->
+<g class="scarf-arrive" stroke-linecap="round" stroke-linejoin="round">
+<path d="M221 139q20 13 43-2" stroke="#a42b42" stroke-width="15" fill="none"/>
+<path d="M222 139q20 13 43-2" stroke="#e25166" stroke-width="10" fill="none"/>
+<path d="M259 140q11 7 11 28l-8 12" stroke="#b7344c" stroke-width="14" fill="none"/>
+<path d="M267 174l11 6m-15-5l8 9" stroke="#d98b91" stroke-width="2"/>
+</g>
+<g class="float" fill="#f1fbff" opacity=".8"><circle cx="166" cy="56" r="6"/><circle cx="207" cy="20" r="4"/><circle cx="303" cy="69" r="6"/><circle cx="344" cy="30" r="4"/><circle cx="271" cy="18" r="4"/></g>
+</g>`;if(kind==='star')subject=`<g class="float"><path d="M260 23l10 22 24 3-17 15 4 25-21-12-22 12 4-25-18-15 25-3z" fill="#ffe69a" stroke="#ffc35d" stroke-width="4"/></g>`;
+return `<div class="film play" role="img" aria-label="Saját készítésű, hang nélküli, ismétlődő karácsonyi mini-animáció"><svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="filmSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1f4d75"/><stop offset="100%" stop-color="#94bbca"/></linearGradient></defs><rect width="560" height="220" fill="url(#filmSky)"/><circle cx="482" cy="43" r="20" fill="#fff0c1" opacity=".85"/>${stars}<path d="M0 180L72 112 157 185 217 146 290 184 357 102 460 185 560 135v85H0z" fill="#e5f0f3" opacity=".68"/>${house}<g>${tree}</g>${snow}${subject}<g class="twinkle"><circle cx="172" cy="121" r="3" fill="white"/><circle cx="300" cy="148" r="3" fill="white"/><circle cx="370" cy="68" r="2" fill="white"/></g></svg></div><div class="filmNote">🎞️ Saját, hang nélküli mini-animáció • automatikusan ismétlődik</div><button class="action secondary" style="margin-top:9px" type="button" onclick="(function(){let f=document.querySelector('.film');f.classList.remove('play');void f.offsetWidth;f.classList.add('play')})()">↺ Újrajátszás</button>`;}
+
+/* Hópihefalva: saját WebGL-alapú, ténylegesen bejárható 3D világ. Külső függőség nélkül. */
+const $=id=>document.getElementById(id);
+const safeGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let visited=new Set();try{const arr=JSON.parse(safeGet('manofalu_visited_v1')||'[]');if(Array.isArray(arr))visited=new Set(arr.filter(x=>x>=1&&x<=24));}catch(e){}
+let dateLocked=safeGet('manofalu_date_lock_v1')==='true',snowEnabled=safeGet('manofalu_snow_v1')!=='false';
+let currentDay=1,latestFocus=null,menuOpen=false;
+const videoDefaults={16:'https://youtu.be/3exKVc4sjuo?si=HK4bjY3hX5qK7X2r',22:'https://youtu.be/8PstSiTCk74?si=MZ3XQOmg_bgQbGcx'};
+const videoLinks={16:safeGet('hopihe3d_video_16')||videoDefaults[16],22:safeGet('hopihe3d_video_22')||videoDefaults[22]};
+function youtubeId(url){try{let u=new URL(url),host=u.hostname.toLowerCase(),id=null;if(['youtu.be','www.youtu.be'].includes(host))id=u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(host))id=u.searchParams.get('v')||(u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1];return /^[\w-]{11}$/.test(id||'')?id:null;}catch(e){return null}}
+function unlocked(d){if(!dateLocked)return true;let t=new Date();return t.getMonth()===11 && d<=t.getDate()}
+function showToast(t){let n=$('toast');n.textContent=t;n.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>n.classList.remove('show'),2200)}
+function renderDays(){const grid=$('dayGrid');grid.replaceChildren();activities.forEach((act,i)=>{let d=i+1,b=document.createElement('button');b.className='dayBtn'+(visited.has(d)?' done':'')+(unlocked(d)?'':' locked');b.textContent=d;b.title=act.title+' – Ugrás a házhoz';b.setAttribute('aria-label',`${d}. ház: ${act.title}`);b.onclick=()=>{if(!unlocked(d)){showToast('Ez az adventi ajtó még zárva van.');return}if(mode==='overview'){openDay(d)}else{teleportToHouse(d);setSidebar(false);showToast(`${d}. házikó – ${act.title}. Az ajtónál nyomd meg az E billentyűt!`)}};grid.appendChild(b)});$('progressText').textContent=visited.size+' / 24';$('progressBar').style.width=(visited.size/24*100)+'%';markerEls.forEach((m,i)=>{m.classList.toggle('done',visited.has(i+1));m.classList.toggle('locked',!unlocked(i+1));});}
+function openFilmInYouTube(day){let id=youtubeId(videoLinks[day]||'');if(!id)return;window.open('https://www.youtube.com/watch?v='+encodeURIComponent(id),'_blank','noopener,noreferrer')}
+function copyFilmLink(day,btn){let link=videoLinks[day]||'';if(!link)return;let ok=()=>{let prev=btn.textContent;btn.textContent='✓ Link másolva';setTimeout(()=>btn.textContent=prev,1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok).catch(()=>prompt('Másold ki ezt a linket:',link))}else{prompt('Másold ki ezt a linket:',link)}}
+function renderVideo(day){let host=$('videoHolder');host.replaceChildren();if(!videoLinks[day])return;let id=youtubeId(videoLinks[day]);if(!id)return;let section=document.createElement('section');section.className='cinemaPanel';let marquee=document.createElement('div');marquee.className='cinemaMarquee';let left=document.createElement('div');left.innerHTML=`<small>Varázslatos vetítés</small><h3>${day===16?'Barátság és elfogadás':'Karácsonyi rövidfilm'}</h3>`;let ticket=document.createElement('div');ticket.className='ticket';ticket.innerHTML='MESEMOZI<br>'+day+'. HÁZ';marquee.append(left,ticket);let screen=document.createElement('div');screen.className='screenFrame';screen.innerHTML=`<div class='screenCurtain left'></div><div class='screenCurtain right'></div><div class='screenInner'><div class='screenIcon'>${day===16?'🎬🤝':'🎄🎬'}</div><h4>${day===16?'Mesefilm a barátságról':'Karácsonyi rövidfilm'}</h4><p>${day===16?'A vetítés új ablakban indul el, hogy biztosan működjön minden böngészőben.':'A Hópihefalva Mesemozi most a YouTube-on nyitja meg a filmet, így nem jelenik meg hibás lejátszó.'}</p><div class='cinemaControls'></div></div>`;let controls=screen.querySelector('.cinemaControls');let open=document.createElement('a');open.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);open.target='_blank';open.rel='noopener noreferrer';open.className='openFilm';open.textContent='🍿 Vetítés indítása';let copy=document.createElement('button');copy.type='button';copy.className='copyFilm';copy.textContent='🔗 Link másolása';copy.onclick=()=>copyFilmLink(day,copy);controls.append(open,copy);let footer=document.createElement('div');footer.className='cinemaFooter';footer.innerHTML=`<span class='popcorn'>🍿</span><span>A film internetkapcsolattal indul. A link külön lapon nyílik meg.</span>`;section.append(marquee,screen,footer);host.append(section)}
+function openDay(d){if(!unlocked(d)){showToast('A házikó még zárva van.');return}let a=activities[d-1];currentDay=d;latestFocus=document.activeElement;$('modalNumber').textContent=d;$('modalType').textContent=a.icon+' '+a.kind;$('modalHeading').textContent=a.title;$('modalText').textContent=a.text;$('modalQuestion').textContent=a.question;$('modalAnswer').textContent=a.answer;$('modalAnswer').hidden=true;$('revealBtn').textContent='💡 Megoldás / ötlet';$('poem').hidden=!a.poem;$('poem').textContent=a.poem||'';$('filmHolder').innerHTML=a.film?filmSVG(a.film):'';renderVideo(d);$('completeBtn').textContent=visited.has(d)?'✓ Már teljesítve':'✓ Teljesítettem';$('nextBtn').textContent=d===24?'Vissza az első házhoz →':'Következő ajtó →';$('modalBackdrop').classList.add('show');$('modalBackdrop').setAttribute('aria-hidden','false');$('modalClose').focus();}
+function closeModal(){let b=$('modalBackdrop');b.classList.remove('show');b.setAttribute('aria-hidden','true');if(latestFocus&&latestFocus.focus)latestFocus.focus()}
+$('modalClose').onclick=closeModal;$('modalBackdrop').onclick=e=>{if(e.target===$('modalBackdrop'))closeModal()};$('revealBtn').onclick=()=>{let n=$('modalAnswer');n.hidden=!n.hidden;$('revealBtn').textContent=n.hidden?'💡 Megoldás / ötlet':'🙈 Megoldás elrejtése'};$('completeBtn').onclick=()=>{visited.add(currentDay);safeSet('manofalu_visited_v1',JSON.stringify([...visited]));renderDays();$('completeBtn').textContent='✓ Már teljesítve'};$('nextBtn').onclick=()=>{for(let k=1;k<=24;k++){let d=(currentDay+k-1)%24+1;if(unlocked(d)){openDay(d);break}}};
+function setSidebar(yes){menuOpen=yes;$('sidebar').classList.toggle('closed',!yes);$('sidebarToggle').textContent=yes?'✕ AJTÓLISTA BEZÁRÁSA':'❖ 24 ADVENTI AJTÓ'}$('sidebarToggle').onclick=()=>setSidebar(!menuOpen);
+$('settingsBtn').onclick=()=>{$('dateLock').checked=dateLocked;$('snowSetting').checked=snowEnabled;$('videoUrl16').value=videoLinks[16];$('videoUrl22').value=videoLinks[22];$('settingsMessage').textContent='';$('settingsBackdrop').classList.add('show');$('settingsBackdrop').setAttribute('aria-hidden','false')};function closeSettings(){$('settingsBackdrop').classList.remove('show');$('settingsBackdrop').setAttribute('aria-hidden','true')};$('settingsClose').onclick=closeSettings;$('settingsBackdrop').onclick=e=>{if(e.target===$('settingsBackdrop'))closeSettings()};$('dateLock').onchange=e=>{dateLocked=e.target.checked;safeSet('manofalu_date_lock_v1',String(dateLocked));renderDays()};$('snowSetting').onchange=e=>changeSnow(e.target.checked);$('snowBtn').onclick=()=>changeSnow(!snowEnabled);function changeSnow(v){snowEnabled=v;$('snowSetting').checked=v;$('snowBtn').textContent=v?'❄ Hóesés: be':'❄ Hóesés: ki';safeSet('manofalu_snow_v1',String(v))};$('saveVideos').onclick=()=>{let v16=$('videoUrl16').value.trim(),v22=$('videoUrl22').value.trim(),msg=$('settingsMessage');if(!youtubeId(v16)||!youtubeId(v22)){msg.textContent='Érvényes YouTube-linkeket adj meg mindkét mezőben!';return}videoLinks[16]=v16;videoLinks[22]=v22;safeSet('hopihe3d_video_16',v16);safeSet('hopihe3d_video_22',v22);msg.textContent='✓ A videólinkek mentve.'};$('clearProgress').onclick=()=>{if(confirm('Törlöd a már teljesített napok jelölését?')){visited.clear();safeSet('manofalu_visited_v1','[]');renderDays();}};
+$('fullscreenBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){showToast('A böngésző nem engedélyezte a teljes képernyőt.')}};
+/* Procedurális textúraatlasz: vászonra rajzolva, internet és külön képfájl nélkül. */
+let seed=246813579;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}function rr(a,b){return a+rnd()*(b-a)};
+function makeAtlas(){let c=document.createElement('canvas'),s=192;c.width=c.height=s*4;let ctx=c.getContext('2d');const tile=(n,fn)=>{ctx.save();ctx.translate(n%4*s,Math.floor(n/4)*s);ctx.beginPath();ctx.rect(0,0,s,s);ctx.clip();fn(ctx,s);ctx.restore()};
+ const fill=(ctx,color)=>{ctx.fillStyle=color;ctx.fillRect(0,0,s,s)};
+ const noise=(ctx,n,color,size=2)=>{ctx.fillStyle=color;for(let i=0;i<n;i++)ctx.fillRect(rnd()*s,rnd()*s,size+rnd()*size,size+rnd()*size)};
+ [0,1,2].forEach((i)=>tile(i,ctx=>{fill(ctx,['#e7d5b6','#c9a8a6','#a8b7a4'][i]);noise(ctx,1500,'#ffffff14',3);noise(ctx,1100,'#63544d13',2);for(let z=0;z<20;z++){ctx.fillStyle='#594d3b0b';ctx.fillRect(0,rr(0,s),s,1)}}));
+ tile(3,ctx=>{fill(ctx,'#beb6a9');ctx.lineWidth=3;for(let y=0;y<s+25;y+=21){ctx.strokeStyle='#6c655880';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(s,y);ctx.stroke();for(let x=-(Math.floor(y/21)%2)*28;x<s;x+=54){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+21);ctx.stroke();ctx.fillStyle='#f9efd327';ctx.fillRect(x+4,y+3,45,2)}}noise(ctx,1200,'#53505a16',2)});
+ [4,5,6].forEach((t)=>tile(t,ctx=>{fill(ctx,['#465a71','#804b54','#416c70'][t-4]);for(let y=0;y<s+22;y+=18){ctx.fillStyle='#f5fbff14';ctx.fillRect(0,y,s,2);for(let x=-(Math.floor(y/18)%2)*22;x<s;x+=44){ctx.fillStyle='#11192b42';ctx.fillRect(x,y+2,2,15);ctx.fillStyle='#fcf9e70d';ctx.fillRect(x+3,y+3,37,8)}}noise(ctx,900,'#ffffff12',3)}));
+ tile(7,ctx=>{fill(ctx,'#5e3b2e');for(let x=0;x<s;x+=24){ctx.fillStyle='#ad7a5159';ctx.fillRect(x+2,0,3,s);ctx.fillStyle='#211f2180';ctx.fillRect(x+21,0,2,s);for(let y=17;y<s;y+=40){ctx.strokeStyle='#e2b87a44';ctx.beginPath();ctx.moveTo(x+4,y);ctx.quadraticCurveTo(x+10,y-2,x+19,y+1);ctx.stroke()}}});
+ tile(8,ctx=>{let g=ctx.createRadialGradient(s/2,s/2,3,s/2,s/2,s*.8);g.addColorStop(0,'#fff6bc');g.addColorStop(.7,'#f1bc64');g.addColorStop(1,'#a95f42');fill(ctx,g);ctx.fillStyle='#523622';ctx.fillRect(s*.47,0,8,s);ctx.fillRect(0,s*.48,s,8);ctx.strokeStyle='#ffeca3';ctx.lineWidth=3;ctx.strokeRect(4,4,s-8,s-8)});
+ tile(9,ctx=>{fill(ctx,'#54342e');for(let x=10;x<s;x+=29){ctx.fillStyle='#b283505c';ctx.fillRect(x,0,5,s);ctx.fillStyle='#1a1820ab';ctx.fillRect(x+22,0,2,s)}for(let y=20;y<s;y+=54){ctx.fillStyle='#c69c61';ctx.fillRect(0,y,s,4)}ctx.fillStyle='#d8b45b';ctx.beginPath();ctx.arc(s-32,s/2,6,0,7);ctx.fill()});
+ tile(10,ctx=>{fill(ctx,'#e7f2f6');noise(ctx,1400,'#b4d2e038',3);noise(ctx,1300,'#ffffff84',4)});
+ tile(11,ctx=>{fill(ctx,'#869ba1');for(let y=0;y<s+20;y+=21){let x=-((Math.floor(y/21)%2)*23);for(;x<s;x+=46){ctx.fillStyle=['#a9b5b4','#7d8f8e','#bac5c1','#929b98'][Math.floor(rnd()*4)];ctx.beginPath();ctx.roundRect(x+2,y+2,41,17,5);ctx.fill();ctx.strokeStyle='#4b62694d';ctx.lineWidth=1;ctx.stroke()}}noise(ctx,700,'#e1ece425',2)});
+ tile(12,ctx=>{fill(ctx,'#1c473d');for(let i=0;i<800;i++){ctx.strokeStyle=['#547768','#286853','#285340','#8bb1a3'][Math.floor(rnd()*4)];let x=rnd()*s,y=rnd()*s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rr(-8,8),y+rr(-13,10));ctx.stroke()}});
+ tile(13,ctx=>{let g=ctx.createRadialGradient(s/2,s/2,6,s/2,s/2,s*.7);g.addColorStop(0,'#fff4c4');g.addColorStop(.5,'#ffca65');g.addColorStop(1,'#c37932');fill(ctx,g);noise(ctx,300,'#fff8c466',2)});
+ tile(14,ctx=>{fill(ctx,'#26384d');for(let y=0;y<s;y+=48)for(let x=0;x<s;x+=48){ctx.fillStyle=['#aa547b','#577dba','#78b8b2','#d3ac74'][Math.floor(rnd()*4)];ctx.fillRect(x+3,y+3,43,43)}ctx.strokeStyle='#ddc99a';ctx.lineWidth=5;for(let p=0;p<=s;p+=48){ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,s);ctx.moveTo(0,p);ctx.lineTo(s,p);ctx.stroke()}});
+ tile(15,ctx=>{fill(ctx,'#bbada0');noise(ctx,1400,'#ece8d322',2);for(let i=0;i<22;i++){ctx.strokeStyle='#6b696347';ctx.beginPath();let x=rr(0,s),y=rr(0,s);ctx.moveTo(x,y);ctx.lineTo(x+rr(-20,25),y+rr(-10,30));ctx.stroke()}});
+ return c;}
+/* WebGL mini engine */
+const canvas=$('scene'),gl=null;
+const fallbackCtx=canvas.getContext('2d',{alpha:false});
+let shaderProgram,worldVertices=[],posBuffer,tex,vertexCount=0,worldLights=[],worldTrees=[],houses=[],markerEls=[],mode='overview';
+const M={plaster:0,rose:1,sage:2,stone:3,slate:4,rust:5,teal:6,wood:7,window:8,door:9,snow:10,cobble:11,pine:12,lamp:13,glass:14,rock:15};
+const basePalette=[[1,1,1],[.98,.9,.82],[.8,1,.97],[1,.85,.82],[.88,.97,1],[1,.95,.8]];
+function tint(rgb,emission=0){return [rgb[0],rgb[1],rgb[2],emission]};const white=tint([1,1,1]),warm=tint([1.08,1.04,.94],1),moonColor=tint([1,1,.95],1);
+function addFace(a,b,c,d,material,col=white){const ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=c[0]-a[0],by=c[1]-a[1],bz=c[2]-a[2],nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,len=Math.hypot(nx,ny,nz)||1;
+ let ii=material%4,jj=Math.floor(material/4),s=.25,U=(u)=>ii*s+(.014+u*.972)*s,V=(v)=>jj*s+(.014+v*.972)*s,n=[nx/len,ny/len,nz/len];
+ const push=(pt,u,v)=>worldVertices.push(pt[0],pt[1],pt[2],n[0],n[1],n[2],U(u),V(v),...col);
+ push(a,0,1);push(b,1,1);push(c,1,0);push(a,0,1);push(c,1,0);push(d,0,0);
+}
+function transform(cx,cz,rot,x,y,z){const si=Math.sin(rot),co=Math.cos(rot);return [cx+x*co+z*si,y,cz-x*si+z*co]};
+function quadLocal(cx,cz,rot,a,b,c,d,mat,col=white){addFace(transform(cx,cz,rot,...a),transform(cx,cz,rot,...b),transform(cx,cz,rot,...c),transform(cx,cz,rot,...d),mat,col)}
+function box(cx,y,cz,w,h,d,mat,col=white,rot=0){const x=w/2,z=d/2,Y=y+h;let a=transform(cx,cz,rot,-x,y,z),b=transform(cx,cz,rot,x,y,z),c=transform(cx,cz,rot,x,Y,z),dd=transform(cx,cz,rot,-x,Y,z);addFace(a,b,c,dd,mat,col);
+ quadLocal(cx,cz,rot,[x,y,-z],[-x,y,-z],[-x,Y,-z],[x,Y,-z],mat,col);
+ quadLocal(cx,cz,rot,[-x,y,-z],[-x,y,z],[-x,Y,z],[-x,Y,-z],mat,col);
+ quadLocal(cx,cz,rot,[x,y,z],[x,y,-z],[x,Y,-z],[x,Y,z],mat,col);
+ quadLocal(cx,cz,rot,[-x,Y,z],[x,Y,z],[x,Y,-z],[-x,Y,-z],mat,col);
+}
+function roof(cx,cz,rot,w,d,y,ridge,mat,col=white){let ww=w*.5,zz=d*.5,ro=.33;let p=(x,Y,z)=>transform(cx,cz,rot,x,Y,z);
+ addFace(p(-ww-ro,y,zz+ro),p(0,ridge,zz+ro),p(0,ridge,-zz-ro),p(-ww-ro,y,-zz-ro),mat,col);
+ addFace(p(0,ridge,zz+ro),p(ww+ro,y,zz+ro),p(ww+ro,y,-zz-ro),p(0,ridge,-zz-ro),mat,col);
+ addFace(p(-ww,y,zz+.05),p(ww,y,zz+.05),p(0,ridge-.16,zz+.05),p(0,ridge-.16,zz+.05),M.plaster,col);
+ // snowy ridgeline, roof edge, and uneven snow patches
+ box(cx,ridge-.075,cz,w*.05,.17,d+1.05,M.snow,white,rot);
+ for(let side of [-1,1]){
+  let x=side*(ww+.31),x2=side*(ww+.02),edgeY=y+.085;
+  quadLocal(cx,cz,rot,[x,edgeY,zz+.38],[x2,edgeY+.28,zz+.4],[x2,edgeY+.28,-zz-.4],[x,edgeY,-zz-.38],M.snow,tint([.94,1,1]));
+ }
+}
+function cyl(x,y,z,r,h,mat,segments=12,col=white){let top=y+h;for(let i=0;i<segments;i++){let a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments;let x0=x+Math.sin(a)*r,z0=z+Math.cos(a)*r,x1=x+Math.sin(b)*r,z1=z+Math.cos(b)*r;addFace([x0,y,z0],[x1,y,z1],[x1,top,z1],[x0,top,z0],mat,col)} }
+function cone(x,y,z,r,h,mat,n=9,col=white){for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;let A=[x+Math.sin(a)*r,y,z+Math.cos(a)*r],B=[x+Math.sin(b)*r,y,z+Math.cos(b)*r],C=[x,y+h,z];addFace(A,B,C,C,mat,col)}}
+function pathQuad(x1,z1,x2,z2,width,mat){let dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz)||1,ox=dz/L*width*.5,oz=-dx/L*width*.5;let tintCol=(mat===M.cobble)?tint([1.16,1.18,1.18],.08):white;addFace([x1-ox,.028,z1-oz],[x2-ox,.028,z2-oz],[x2+ox,.028,z2+oz],[x1+ox,.028,z1+oz],mat,tintCol)}
+function roadNode(points,w=3.6){for(let i=0;i<points.length-1;i++){let p=points[i],q=points[i+1],n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/2.3);for(let t=0;t<n;t++){let f=t/n,g=(t+1)/n;pathQuad(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,q[0]+(p[0]-q[0])*(1-g),q[1]+(p[1]-q[1])*(1-g),w,M.cobble)}}}
+function makePine(x,z,h=4){worldTrees.push({x,z,h});cyl(x,0,z,.17,h*.4,M.wood,7);for(let i=0;i<4;i++){let y=h*(.16+i*.18),r=h*(.36-i*.067);cone(x,y,z,r,h*.4,M.pine,9,tint([.70+.08*i,.91+.02*i,.78]));cone(x,y+h*.12,z,r*.69,h*.23,M.snow,9,tint([.90,1,1]));}worldLights.push([x,h*.89,z,'cold']);}
+function makeLamppost(x,z){cyl(x,0,z,.095,3,M.wood,7);box(x,2.64,z,.52,.58,.52,M.lamp,tint([1,1,.93],.95));cone(x,3.2,z,.36,.33,M.slate,7);worldLights.push([x,3,z,'gold']);}
+function buildHouse(x,z,rot,day){const ti=(day*3)%6,w=rr(3.65,4.55),d=rr(3.55,4.35),h=rr(2.85,3.5),ridge=h+rr(1.45,1.95),wall=[M.plaster,M.rose,M.sage,M.stone][day%4],rm=[M.slate,M.rust,M.teal][day%3],t=basePalette[ti];
+ box(x,.02,z,w,h,d,wall,tint(t),rot);box(x,.04,z,w+.14,.3,d+.14,M.stone,white,rot);
+ roof(x,z,rot,w,d,h,ridge,rm,tint([.94,.97,1]));
+ // front door and stone lintel
+ box(...(()=>{let p=transform(x,z,rot,0,0,d*.5+.065);return[p[0],.06,p[2],1.11,1.84,.12,M.door,white,rot]})());
+ let dr=transform(x,z,rot,0,0,d*.5+.11);box(dr[0],1.98,dr[2],1.33,.16,.22,M.wood,white,rot);
+ for(let xx of [-1.22,1.22]){let p=transform(x,z,rot,xx,1.43,d*.5+.08);box(p[0],1.37,p[2],.83,1.04,.10,M.window,tint([1,1,1],1),rot);box(p[0],1.86,p[2],.9,.095,.15,M.wood,white,rot);box(p[0],1.42,p[2],.10,.99,.14,M.wood,white,rot);box(p[0],1.38,p[2],.9,.09,.13,M.wood,white,rot);worldLights.push([p[0],1.8,p[2],'gold'])}
+ let p=transform(x,z,rot,0,2.42,d*.5+.09);box(p[0],2.42,p[2],.72,.64,.14,M.glass,tint([1,1,1],.4),rot);
+ // ornamental timber beams, corner buttresses
+ for(let xx of [-w*.5+.17,w*.5-.17]){let a=transform(x,z,rot,xx,0,d*.5+.025);box(a[0],0,a[2],.15,h,.13,M.wood,tint([.92,.88,.8]),rot)}
+ for(let yy of [h*.54,h-.18]){let a=transform(x,z,rot,0,yy,d*.5+.025);box(a[0],yy,a[2],w,.095,.1,M.wood,tint([.85,.9,.9]),rot)}
+ // snow top of doorway
+ let a=transform(x,z,rot,0,2.05,d*.5+.20);box(a[0],2.03,a[2],1.56,.16,.55,M.snow,white,rot);
+ // chimney and crown
+ let ch=transform(x,z,rot,w*.25,0,-d*.20);box(ch[0],h+.1,ch[2],.67,1.45,.65,M.stone);box(ch[0],h+1.52,ch[2],.85,.18,.81,M.snow);worldLights.push([ch[0],h+1.83,ch[2],'smoke']);
+ // tiny glowing lantern near door
+ let lp=transform(x,z,rot,-.82,1.4,d*.5+.28);box(lp[0],1.4,lp[2],.22,.33,.23,M.lamp,tint([1,1,.98],1));worldLights.push([lp[0],1.56,lp[2],'gold']);
+ let door=transform(x,z,rot,0,0,d*.5+1.9);houses.push({day,x,z,rot,front:door,marker:transform(x,z,rot,0,3.15,d*.5+.44),title:activities[day-1].title,w,d,h,ridge,wall,rm,radius:Math.max(w,d)*.51+1.0});
+ // porch path leading to nearest road
+ let end=transform(x,z,rot,0,0,d*.5+4.0);pathQuad(door[0],door[2],end[0],end[2],1.7,M.cobble);
+}
+function makeCastle(){// the fantastical academy beyond the village, built as actual meshes
+ const x=0,z=-38;
+ box(x,0,z,9,7.4,6.6,M.stone);roof(x,z,0,9.3,6.7,7.4,10.3,M.slate);
+ for(let xx of [-5.25,5.25]){cyl(xx,0,z+1,1.55,10.2,M.stone,12);cone(xx,10.0,z+1,2.15,5.9,M.slate,12);cone(xx,12.7,z+1,1.05,3.2,M.snow,12);for(let level of [3.3,5.8,8.2]){let p=[xx,level,z+2.55];box(p[0],p[1],p[2],.58,.95,.12,M.glass,tint([1.05,1,1],1));worldLights.push([p[0],p[1]+.5,p[2],'gold'])}}
+ box(0,.1,z+3.45,2.7,4.5,.18,M.door);box(-2.2,3.5,z+3.37,1.15,1.65,.12,M.glass,tint([1,1,1],.7));box(2.2,3.5,z+3.37,1.15,1.65,.12,M.glass,tint([1,1,1],.7));
+ for(let i=0;i<5;i++){let xx=-8+i*4;box(xx,7.7,z-2.7,.9,1.3,1,M.stone);box(xx,9,z-2.7,1.1,.19,1.1,M.snow)}
+ makeLamppost(-4,z+7);makeLamppost(4,z+7);
+}
+function makeStall(x,z,rot,color){box(x,0,z,2.6,1.46,2.0,M.wood,white,rot);roof(x,z,rot,2.75,2.15,1.75,2.42,color);let p=transform(x,z,rot,0,0,1.17);box(p[0],1.05,p[2],2.85,.18,.6,M.stone,white,rot);for(let k=0;k<4;k++){let x1=transform(x,z,rot,-.87+k*.58,1.36,1.25);box(x1[0],1.36,x1[2],.35,.3,.28,M.lamp,tint([1,1,1],.7),rot)}}
+function buildWorld(){// snow landscape + cobbled medieval avenues
+ addFace([-85,-.06,85],[85,-.06,85],[85,-.06,-88],[-85,-.06,-88],M.snow,tint([.93,.98,1]));
+ // distant snow mountains
+ for(let i=0;i<11;i++){let xx=-71+i*14;cone(xx,-4,-74+rr(-13,7),rr(9,18),rr(23,39),M.rock,8,tint([.73,.79,.85]));cone(xx,17,-74,rr(4,7),rr(11,17),M.snow,8,tint([.83,.9,1]));}
+ roadNode([[0,28],[.4,19],[0,13],[-.8,5],[0,0],[.5,-8],[0,-18],[0,-31],[0,-40]],5.6);
+ roadNode([[-11,25],[-11,12],[-11,0],[-11,-14],[-11,-23]],4.3);roadNode([[11,25],[11,12],[11,0],[11,-14],[11,-23]],4.3);
+ for(let z of [-19,-11,0,11,19])roadNode([[-18,z],[-11,z],[0,z],[11,z],[18,z]],4.0);
+ // plaza cobblestone with outer snowy circular edging
+ for(let i=0;i<48;i++){let a=i*Math.PI*2/48,b=(i+1)*Math.PI*2/48;addFace([0,.045,0],[Math.cos(a)*7,.045,Math.sin(a)*7],[Math.cos(b)*7,.045,Math.sin(b)*7],[0,.045,0],M.cobble,tint([.93,.95,1]))}
+ // tiny stone central stage under magical tree
+ cyl(0,.02,0,2.0,.38,M.stone,16);cyl(0,.37,0,1.8,.22,M.snow,16);
+ makePine(0,0,7.2);for(let j=0;j<20;j++){let a=j*2.39,y=1+(j%8)*.6,r=(7.1-y)*.25;let x=Math.cos(a)*r,z=Math.sin(a)*r;box(x,y,z,.22,.24,.25,j%3===0?M.lamp:j%3===1?M.glass:M.rust,tint([1,1,1],1));worldLights.push([x,y,z,'gold'])}
+ // arched market square stalls and festive arches
+ makeStall(-4.2,4.5,Math.PI*.20,M.rust);makeStall(4.5,4.2,-Math.PI*.22,M.teal);
+ // ordered streets: 6 rows x 4 buildings = 24 addressable unique doors
+ let idx=0;const zs=[-19,-12,-5,5,12,19];for(let j=0;j<6;j++){for(let k=0;k<4;k++){idx++;let X=[-17,-6.8,6.8,17][k]+rr(-.8,.8),Z=zs[j]+rr(-1.1,1.1),yaw=(X<0?1.08:-1.08)+rr(-.12,.12);buildHouse(X,Z,yaw,idx)}}
+ // surrounding woodland, alpine shrubs
+ for(let i=0;i<130;i++){let x=rr(-41,41),z=rr(-58,36);if(Math.abs(x)<20 && z>-25 && z<27)continue;if(z < -47 && Math.abs(x)<9)continue;makePine(x,z,rr(2.2,6.1))}
+ for(let x of [-14,-8,8,14])for(let z of [-24,-8,8,24]){if(Math.abs(z)<3&&Math.abs(x)<9)continue;makePine(x+(x<0?-1.5:1.5),z+2.8,rr(3.5,5.2))}
+ for(let z=-25;z<=24;z+=6){for(let x of [-2.8,2.8])makeLamppost(x,z+(z%12===0?.8:-.8))}
+ for(let z of [-18,-8,8,18])for(let x of [-11,11])makeLamppost(x,z);
+ // gateway to snowy wizard academy
+ box(-3.8,0,26,.7,4.3,.7,M.stone);box(3.8,0,26,.7,4.3,.7,M.stone);box(0,4.05,26,8.25,.7,.84,M.wood);box(0,4.83,26,8.55,.24,1.06,M.snow);worldLights.push([-3.8,3.7,26,'gold']);worldLights.push([3.8,3.7,26,'gold']);
+ makeCastle();
+}
+function compileShader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+function initGL(){if(!gl)return false;const vs=`precision highp float;attribute vec3 aPos;attribute vec3 aNormal;attribute vec2 aUV;attribute vec4 aTint;uniform vec3 uCam;uniform float uYaw,uPitch,uFov,uAspect;varying vec2 vUV;varying vec3 vNormal;varying vec4 vTint;varying float vDepth;void main(){vec3 v=aPos-uCam;float sy=sin(uYaw),cy=cos(uYaw),sp=sin(uPitch),cp=cos(uPitch);float f=dot(v.xz,vec2(sy,-cy));float r=dot(v.xz,vec2(cy,sy));float up=v.y*cp-f*sp;float dep=f*cp+v.y*sp;gl_Position=vec4(r*uFov/uAspect,up*uFov,dep*1.004-.4,dep);vDepth=dep;vNormal=aNormal;vUV=aUV;vTint=aTint;}`;
+ const fs=`precision mediump float;uniform sampler2D uAtlas;uniform vec3 uFog;varying vec2 vUV;varying vec3 vNormal;varying vec4 vTint;varying float vDepth;void main(){vec3 base=texture2D(uAtlas,vUV).rgb*vTint.rgb;float sun=max(dot(normalize(vNormal),normalize(vec3(-.25,.9,.43))),.0);float light=.82+sun*.42;base=base*max(light,vTint.a*1.10);base+=vTint.a*vec3(.12,.09,.05);float fog=clamp((vDepth-19.)/106.,0.,.70);vec3 col=mix(base,uFog,fog);gl_FragColor=vec4(col,1.);}`;
+ shaderProgram=gl.createProgram();gl.attachShader(shaderProgram,compileShader(gl.VERTEX_SHADER,vs));gl.attachShader(shaderProgram,compileShader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(shaderProgram);if(!gl.getProgramParameter(shaderProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(shaderProgram));gl.useProgram(shaderProgram);
+ let img=makeAtlas();tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(gl.getUniformLocation(shaderProgram,'uAtlas'),0);
+ buildWorld();vertexCount=worldVertices.length/12;posBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,posBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(worldVertices),gl.STATIC_DRAW);worldVertices=[];
+ [['aPos',3,0],['aNormal',3,3],['aUV',2,6],['aTint',4,8]].forEach(([name,n,offset])=>{let loc=gl.getAttribLocation(shaderProgram,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,48,offset*4)});
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(.63,.74,.84,1);gl.uniform3f(gl.getUniformLocation(shaderProgram,'uFog'),.79,.85,.89);return true;}
+/* Valódi nézőpont, szabad séta és magasból forgatható áttekintés. */
+const camera={x:0,y:1.78,z:29.5,yaw:0,pitch:-.08};const overview={angle:0,dist:51,pitch:-.68},keys=new Set();
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));let drag=false,lastX=0,lastY=0,moved=0,frameCount=0;
+function cameraState(){if(mode==='walk')return camera;let t={x:Math.sin(overview.angle)*overview.dist*.60,y:Math.sin(-overview.pitch)*overview.dist*.93,z:Math.cos(overview.angle)*overview.dist*.87-5,yaw:overview.angle,pitch:overview.pitch};return t}
+function project(v,cam=cameraState()){let dx=v[0]-cam.x,dy=v[1]-cam.y,dz=v[2]-cam.z,s=Math.sin(cam.yaw),c=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch),f=dx*s-dz*c,h=dx*c+dz*s,up=dy*cp-f*sp,dep=f*cp+dy*sp;if(dep<.1)return null;let F=.5*canvas.clientHeight/Math.tan(65*Math.PI/360);return {x:canvas.clientWidth/2+h*F/dep,y:canvas.clientHeight/2-up*F/dep,depth:dep}}
+function nearestHouse(){let cand=null,dist=10000;for(let h of houses){let n=Math.hypot(camera.x-h.front[0],camera.z-h.front[2]);if(n<dist){dist=n;cand=h}}return {house:cand,dist}}
+function openNear(){if(mode==='walk'&&Math.hypot(camera.x-18.7,camera.z)<5.3){openConcert();return}if(mode==='walk'&&Math.hypot(camera.x+18.6,camera.z)<5.2){openLibrary();return}if(mode==='walk'&&Math.hypot(camera.x,camera.z+29.3)<5.4){openSecret('passage');return}if(mode==='walk'&&Math.hypot(camera.x+3.4,camera.z-6.4)<4.0){openSecret('owl');return}if(mode==='overview'){showToast('Válassz egy számozott házat, vagy indulj el a faluba!');return}let a=nearestHouse();if(a.dist<6){openDay(a.house.day)}else showToast('Sétálj közelebb egy házhoz!')}
+$('openNearBtn').onclick=openNear;
+function setMode(m){mode=m;$('walkBtn').classList.toggle('selected',m==='walk');$('birdBtn').classList.toggle('selected',m==='overview');$('crosshair').classList.toggle('show',m==='walk');$('controls').style.display=m==='walk'?'grid':'none';$('hint').textContent=m==='walk'?'Egér: körülnézés · W A S D: séta · E: belépés · K: könyvtár · H: hangverseny':'Húzd a nézetet a forgatáshoz · Kattints a számozott ajtókra';$('walkBtn').textContent=m==='walk'?'🚶 Séta folyamatban':'🚶 Séta a faluban';$('birdBtn').textContent=m==='overview'?'✧ Madártávlatban':'✧ Madártávlat';}
+$('walkBtn').onclick=()=>{setMode('walk');showToast('Sétálj a W A S D gombokkal, húzd az egeret a körülnézéshez!')};$('birdBtn').onclick=()=>setMode('overview');
+function teleportToHouse(day){let h=houses.find(x=>x.day===day);if(!h)return;camera.x=h.front[0]+Math.sin(h.rot)*2.5;camera.z=h.front[2]+Math.cos(h.rot)*2.5;camera.y=1.75;camera.yaw=Math.atan2(h.x-camera.x,-(h.z-camera.z));camera.pitch=.03;setMode('walk')}
+function collides(x,z){if(Math.abs(x)>23.8||z>32.2||z< -47)return true;if(x>18.4&&x<23.7&&Math.abs(z)<2.9)return true;if(x< -18.4&&x> -23.7&&Math.abs(z)<2.9)return true;for(let h of houses)if(Math.hypot(x-h.x,z-h.z)<h.radius-0.12)return true;if(Math.abs(x)<7&&z< -34.2&&z> -42.5)return true;return false}
+function stepMovement(dt){if(mode!=='walk'||$('modalBackdrop').classList.contains('show')||$('settingsBackdrop').classList.contains('show')||$('secretBackdrop').classList.contains('show')||$('libraryBackdrop').classList.contains('show')||$('concertBackdrop').classList.contains('show'))return;
+ let speed=(keys.has('shift')?7:4.15)*dt,turn=1.4*dt; if(keys.has('arrowleft'))camera.yaw-=turn;if(keys.has('arrowright'))camera.yaw+=turn;if(keys.has('arrowup'))camera.pitch=clamp(camera.pitch+turn*.75,-.75,.65);if(keys.has('arrowdown'))camera.pitch=clamp(camera.pitch-turn*.75,-.75,.65);
+ let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0);let l=Math.hypot(f,r)||1,factor=speed/l;let nx=camera.x+(f*Math.sin(camera.yaw)+r*Math.cos(camera.yaw))*factor,nz=camera.z+(-f*Math.cos(camera.yaw)+r*Math.sin(camera.yaw))*factor;if(!collides(nx,camera.z))camera.x=nx;if(!collides(camera.x,nz))camera.z=nz;
+}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='escape'){closeModal();closeSettings();closeSecret();closeLibrary();closeConcert();setSidebar(false);return}if($('modalBackdrop').classList.contains('show')||$('settingsBackdrop').classList.contains('show')||$('secretBackdrop').classList.contains('show')||$('libraryBackdrop').classList.contains('show')||$('concertBackdrop').classList.contains('show')||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){keys.add(k);e.preventDefault()}if(k==='e'){openNear();e.preventDefault()}if(k==='k'){openLibrary();e.preventDefault()}if(k==='h'){openConcert();e.preventDefault()}if(k==='m')setMode(mode==='overview'?'walk':'overview')});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+canvas.addEventListener('pointerdown',e=>{drag=true;moved=0;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(mode==='walk'){camera.yaw+=dx*.0047;camera.pitch=clamp(camera.pitch-dy*.0036,-.72,.67)}else{overview.angle+=dx*.006;overview.pitch=clamp(overview.pitch-dy*.0027,-1.05,-.36)}});
+canvas.addEventListener('pointerup',e=>{drag=false;if(moved<8&&mode==='walk'){let hits=houses.map(h=>({h,p:project(h.marker)})).filter(a=>a.p&&a.p.depth<24).map(a=>({...a,d:Math.hypot(a.p.x-e.clientX,a.p.y-e.clientY)})).sort((a,b)=>a.d-b.d);if(hits[0]?.d<44)openDay(hits[0].h.day)}});
+canvas.addEventListener('wheel',e=>{if(mode==='overview')overview.dist=clamp(overview.dist+Math.sign(e.deltaY)*3,28,95);else{camera.pitch=clamp(camera.pitch-e.deltaY*.0003,-.72,.67)}e.preventDefault()},{passive:false});
+for(let btn of document.querySelectorAll('.ctrl')){let key=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(key);btn.classList.add('held');btn.setPointerCapture(e.pointerId)});for(let typ of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(typ,()=>{keys.delete(key);btn.classList.remove('held')})}
+/* Számozott ajtók a WebGL perspektívájához igazított, hozzáférhető interaktív gombok. */
+function makeMarkers(){let root=$('markers');houses.forEach(h=>{let b=document.createElement('button');b.className='marker';b.textContent=h.day;b.title=`${h.day}. ház – ${h.title}`;b.setAttribute('aria-label',`${h.day}. ajtó: ${h.title}`);b.onclick=()=>{if(!unlocked(h.day)){showToast('Ez a ház még zárva van.');return}openDay(h.day)};root.appendChild(b);markerEls.push(b)})}
+function updateMarkers(){let cam=cameraState();houses.forEach((h,i)=>{let p=project(h.marker,cam),b=markerEls[i];if(!p||p.x<27||p.x>canvas.clientWidth-22||p.y<95||p.y>canvas.clientHeight-85||(mode==='walk'&&p.depth>27)||(mode==='overview'&&p.depth>115)){b.hidden=true;return}b.hidden=false;b.style.left=p.x+'px';b.style.top=p.y+'px';let size=mode==='overview'?32:clamp(105/p.depth*5,25,48);b.style.width=size+'px';b.style.height=size+'px';b.style.opacity=mode==='walk'?clamp((30-p.depth)/9,.48,1):1});
+ updateSecretMarkers();updateLibraryMarker();updateConcertMarker();let near=nearestHouse(),n=$('nearby');if(mode==='walk'&&Math.hypot(camera.x-18.7,camera.z)<5.3){n.textContent='🎼 Hangversenyterem · E: belépés';n.classList.add('show')}else if(mode==='walk'&&Math.hypot(camera.x+18.6,camera.z)<5.2){n.textContent='📚 Varázskönyvtár · E: belépés';n.classList.add('show')}else if(mode==='walk'&&near.dist<5.7&&!$('modalBackdrop').classList.contains('show')){n.textContent=`✦ ${near.house.day}. házikó – ${near.house.title}  ·  E: megnyitás`;n.classList.add('show')}else n.classList.remove('show')}
+/* Hóesés és aranyló fényudvar – külön 2D réteg a tényleges 3D világ előtt. */
+const effects=$('weather'),fx=effects.getContext('2d');let flakes=Array.from({length:125},()=>({x:rnd(),y:rnd(),r:rr(.6,2.2),speed:rr(.18,.70),drift:rr(-.1,.1)}));function resize(){let d=Math.min(1.6,devicePixelRatio||1);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);effects.width=Math.floor(innerWidth*d);effects.height=Math.floor(innerHeight*d);fx.setTransform(d,0,0,d,0,0);if(gl)gl.viewport(0,0,canvas.width,canvas.height)}window.addEventListener('resize',resize);
+function renderWeather(now){fx.clearRect(0,0,innerWidth,innerHeight);let cam=cameraState();for(let L of worldLights){if(L[3]==='smoke')continue;let p=project(L,cam);if(!p||p.depth>34||p.x<0||p.x>innerWidth||p.y<0||p.y>innerHeight)continue;let R=clamp(160/p.depth,3,33);let g=fx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);if(L[3]==='gold'){g.addColorStop(0,'#ffe49da6');g.addColorStop(.23,'#f6b94c5b');g.addColorStop(1,'#f1a34800')}else{g.addColorStop(0,'#d9fff58a');g.addColorStop(1,'#d9fff500')}fx.fillStyle=g;fx.beginPath();fx.arc(p.x,p.y,R,0,Math.PI*2);fx.fill()}
+ if(snowEnabled){fx.fillStyle='#fff';for(let f of flakes){let x=(f.x*innerWidth+Math.sin(now*.00032+f.y*18)*15+innerWidth)%innerWidth,y=(f.y*innerHeight+now*.026*f.speed)%(innerHeight+30);fx.globalAlpha=.35+f.r*.20;fx.beginPath();fx.arc(x,y,f.r,0,Math.PI*2);fx.fill()}fx.globalAlpha=1}}
+/* Tartalék szoftveres perspektívarajzolás azokon a gépeken, ahol WebGL le van tiltva.
+   A kamera és a séta ugyanazt a 3D koordinátarendszert használja. */
+let fallbackLast=0;
+function fallbackWorld(now){if(!fallbackCtx)return;let ctx=fallbackCtx,w=canvas.clientWidth,h=canvas.clientHeight,sc=Math.min(1.6,devicePixelRatio||1);ctx.setTransform(sc,0,0,sc,0,0);ctx.clearRect(0,0,w,h);
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#486786');sky.addColorStop(.45,'#87a9bf');sky.addColorStop(.72,'#c3d6de');sky.addColorStop(1,'#f3f7f7');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<115;i++){let x=((i*131.41)%w),y=((i*73.9)%(h*.42));ctx.fillStyle=`rgba(255,244,218,${.22+.58*(Math.sin(i*3+now*.00037)**2)})`;ctx.beginPath();ctx.arc(x,y,i%9===0?1.7:.7,0,7);ctx.fill()}
+ let p00=project([0,0,-12]);let horizon=p00?clamp(p00.y-50,h*.35,h*.82):h*.62;
+ let snow=ctx.createLinearGradient(0,horizon,0,h);snow.addColorStop(0,'#c6dce2');snow.addColorStop(.7,'#eef4f5');snow.addColorStop(1,'#fafcf9');ctx.fillStyle=snow;ctx.fillRect(0,horizon,w,h-horizon);
+ function pathPoly(pts,color,stroke){let pr=pts.map(v=>project(v));if(pr.some(p=>!p||p.depth<=.2))return;ctx.beginPath();pr.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+ function roadSegment(a,b,width=3.1){let dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),ox=dz/l*width*.5,oz=-dx/l*width*.5;pathPoly([[a[0]-ox,.015,a[1]-oz],[b[0]-ox,.015,b[1]-oz],[b[0]+ox,.015,b[1]+oz],[a[0]+ox,.015,a[1]+oz]],'#95a9ad','#f8fbf5')}
+ // The roads are drawn from far to near with geometric perspective.
+ const roads=[[[0,30],[0,-39],6.2], [[-11,25],[-11,-26],4.4],[[11,25],[11,-26],4.4]];
+ for(let z of [-19,-11,0,11,19])roads.push([[-20,z],[20,z],4.4]);
+ for(let r of roads){let a=r[0],b=r[1],n=24;for(let j=0;j<n;j++){let v1=j/n,v2=(j+1)/n;roadSegment([a[0]+(b[0]-a[0])*v1,a[1]+(b[1]-a[1])*v1],[a[0]+(b[0]-a[0])*v2,a[1]+(b[1]-a[1])*v2],r[2])}}
+ function face(pts,co,outline){let pix=pts.map(v=>project(v));if(pix.some(p=>!p||p.depth<.2))return;ctx.beginPath();pix.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=co;ctx.fill();if(outline){ctx.strokeStyle=outline;ctx.lineWidth=1.5;ctx.stroke()}}
+ function world(cx,cz,rot,x,y,z){return transform(cx,cz,rot,x,y,z)}
+ function whouse(q){let {x,z,rot,w:w0,d:d0,h:height,ridge,day}=q,ww=w0/2,zz=d0/2;
+ let color=['#ddc9a5','#c6a9a5','#b0c2ae','#c2b6ab'][day%4],roofcol=['#43586b','#845358','#477479'][day%3];
+ const P=(x,y,z)=>world(q.x,q.z,q.rot,x,y,z);
+ let b=[P(-ww,0,zz),P(ww,0,zz),P(ww,height,zz),P(-ww,height,zz)];
+ face([P(-ww,0,-zz),P(-ww,0,zz),P(-ww,height,zz),P(-ww,height,-zz)],'#b6b7ba');face([P(ww,0,zz),P(ww,0,-zz),P(ww,height,-zz),P(ww,height,zz)],'#d4c7bc');face(b,color,'#c5b29e');
+ face([P(-ww-.28,height,zz+.25),P(0,ridge,zz+.25),P(0,ridge,-zz-.25),P(-ww-.28,height,-zz-.25)],roofcol,'#e0ebee');face([P(0,ridge,zz+.25),P(ww+.28,height,zz+.25),P(ww+.28,height,-zz-.25),P(0,ridge,-zz-.25)],roofcol,'#e0ebee');
+ face([P(-ww,height,zz+.1),P(ww,height,zz+.1),P(0,ridge-.12,zz+.1)],color,'#f1eee0');
+ face([P(-.59,0,zz+.17),P(.59,0,zz+.17),P(.59,1.95,zz+.17),P(-.59,1.95,zz+.17)],'#4c3131','#ddae77');
+ for(let xx of [-1.23,1.23]){let zz1=zz+.16;face([P(xx-.39,1.35,zz1),P(xx+.39,1.35,zz1),P(xx+.39,2.4,zz1),P(xx-.39,2.4,zz1)],'#ffcd72','#f8e6ab');face([P(xx-.05,1.35,zz1+.01),P(xx+.05,1.35,zz1+.01),P(xx+.05,2.4,zz1+.01),P(xx-.05,2.4,zz1+.01)],'#5d4338');face([P(xx-.39,1.84,zz1+.01),P(xx+.39,1.84,zz1+.01),P(xx+.39,1.92,zz1+.01),P(xx-.39,1.92,zz1+.01)],'#5d4338')}
+ let a=project(q.marker);if(a&&a.depth>0){ctx.fillStyle='#ffdf86';ctx.globalAlpha=.88;ctx.beginPath();ctx.arc(a.x,a.y,Math.max(3,60/a.depth),0,7);ctx.fill();ctx.globalAlpha=1}
+ }
+ function tree(t){let p=project([t.x,0,t.z]),top=project([t.x,t.h,t.z]),c=project([t.x,t.h*.4,t.z]);if(!p||!top||!c)return;let scale=clamp(500/p.depth,6,250),sz=Math.max(3,scale*t.h*.55);ctx.strokeStyle='#6b5b52';ctx.lineWidth=Math.max(1,sz*.11);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(c.x,c.y);ctx.stroke();for(let i=0;i<3;i++){let y=top.y+(p.y-top.y)*(.21+i*.23),r=sz*(.42-i*.1);ctx.beginPath();ctx.moveTo(p.x,y-sz*.35);ctx.lineTo(p.x-r,y+sz*.50);ctx.lineTo(p.x+r,y+sz*.50);ctx.closePath();ctx.fillStyle=['#38675f','#265d52','#1a554a'][i];ctx.fill();ctx.beginPath();ctx.moveTo(p.x,y-sz*.31);ctx.lineTo(p.x-r*.57,y+sz*.25);ctx.lineTo(p.x+r*.44,y+sz*.2);ctx.strokeStyle='#e2f1e9';ctx.lineWidth=Math.max(1,sz*.12);ctx.stroke()}}
+ // Castle in the distance; the tall towers remain visible when approaching.
+ const nodes=[...worldTrees.filter(t=>{let dx=t.x-cameraState().x,dz=t.z-cameraState().z;return dx*dx+dz*dz<180*180}).map(t=>({x:t.x,z:t.z,obj:t,type:'tree'})),...houses.map(t=>({x:t.x,z:t.z,obj:t,type:'house'}))];
+ let cam=cameraState();nodes.sort((a,b)=>Math.hypot(b.x-cam.x,b.z-cam.z)-Math.hypot(a.x-cam.x,a.z-cam.z));
+ for(let n of nodes){let p=project([n.x,0,n.z]);if(!p||p.depth>170||p.x< -300||p.x>w+300)continue;if(n.type==='house')whouse(n.obj);else tree(n.obj)}
+ const c=project([0,12,-38]);if(c&&c.depth>0){let s=clamp(1300/c.depth,10,110);ctx.fillStyle='#536579';ctx.fillRect(c.x-s*.5,c.y-s*.1,s,s*.8);ctx.fillStyle='#455a6d';for(let d of [-.65,.65]){ctx.fillRect(c.x+d*s,c.y-s*.7,s*.25,s*1.35);ctx.beginPath();ctx.moveTo(c.x+d*s-s*.22,c.y-s*.7);ctx.lineTo(c.x+d*s+s*.12,c.y-s*1.25);ctx.lineTo(c.x+d*s+s*.41,c.y-s*.7);ctx.fill()}ctx.fillStyle='#f8c46c';for(let k=-1;k<=1;k++)ctx.fillRect(c.x+k*s*.26,c.y+s*.15,s*.11,s*.15)}
+ let star=project([0,8.5,0]);if(star&&star.depth>0){ctx.save();ctx.translate(star.x,star.y);ctx.fillStyle='#fff0b0';ctx.shadowBlur=22;ctx.shadowColor='#ffe8a3';let s=clamp(220/star.depth,4,22);ctx.beginPath();for(let j=0;j<10;j++){let a=j*Math.PI/5-Math.PI/2,r=j%2? s*.45:s;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();ctx.restore()}
+}
+
+/* Hópihefalva – festett, perspektivikus varázsfalu-renderelő.
+   Nem igényel hálózatot vagy WebGL-t; a meglévő séta és 24 ajtó változatlan. */
+let magicLight='day';
+function magicalWorld(now){
+ if(!fallbackCtx)return;
+ const ctx=fallbackCtx,W=canvas.clientWidth,H=canvas.clientHeight,scale=Math.min(1.6,devicePixelRatio||1);
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);
+ const night=magicLight==='dusk';
+ const P=(p)=>project(p);
+ const sp=(v)=>project(v);
+ const PI=Math.PI;
+ function poly(points,fill,stroke=null,sw=1.1){let p=points.map(P);if(p.some(q=>!q||!isFinite(q.x)||q.depth<.18))return false;ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}return true}
+ function seg(a,b,color,width=1.6){let A=P(a),B=P(b);if(!A||!B)return;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke()}
+ function oval(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,Math.max(1,rx),Math.max(1,ry),0,0,PI*2);ctx.fillStyle=c;ctx.fill()}
+ function spot(x,y,r){let g=ctx.createRadialGradient(x,y,0,x,y,Math.max(1,r));g.addColorStop(0,'rgba(255,244,184,.87)');g.addColorStop(.24,'rgba(255,204,115,.36)');g.addColorStop(1,'rgba(255,191,84,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+ function world(cx,cz,rot,x,y,z){return transform(cx,cz,rot,x,y,z)}
+ // Periwinkle and champagne-colored wintry sky, always light enough for primary classrooms.
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,night?'#52627f':'#7295b9');sky.addColorStop(.38,night?'#9b95ab':'#b2cfe0');sky.addColorStop(.73,night?'#f1cfbc':'#e9edf0');sky.addColorStop(1,'#fcf9ef');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const horizon=Math.max(H*.26,Math.min(H*.80,(P([0,0,-12])?.y||H*.54)-38));
+ let warm=ctx.createRadialGradient(W*.5,horizon-22,10,W*.5,horizon-22,W*.56);warm.addColorStop(0,night?'#fff5dc88':'#fff9e579');warm.addColorStop(1,'#fff5e000');ctx.fillStyle=warm;ctx.fillRect(0,0,W,H);
+ // Bright distant snow-covered hills and scattered tiny magical lights.
+ for(let k=0;k<12;k++){let x=k*W/10-W*.11,y=horizon-14-(k%3)*9,hw=170+((k*37)%120);ctx.beginPath();ctx.moveTo(x-hw*.7,horizon+42);ctx.lineTo(x,y-20-(k%5)*7);ctx.lineTo(x+hw,horizon+42);ctx.closePath();ctx.fillStyle=k%2?'#b9d1db78':'#d6e5ec9c';ctx.fill()}
+ for(let i=0;i<80;i++){let x=(i*181.173)%W,y=(i*97.71)%(horizon*.9),r=i%13===0?1.8:.7;ctx.globalAlpha=.27+.32*Math.pow(Math.sin(i*17+now*.00025),2);oval(x,y,r,r,'#fff7e2')}ctx.globalAlpha=1;
+ const snow=ctx.createLinearGradient(0,horizon,0,H);snow.addColorStop(0,'#cbdfe5');snow.addColorStop(.55,'#e8f2f3');snow.addColorStop(1,'#fffdfa');ctx.fillStyle=snow;ctx.fillRect(0,horizon,W,H-horizon);
+ // Decorative snow drifts along the edge of the lane.
+ ctx.fillStyle='#ffffff2c';for(let i=0;i<13;i++)oval((i+.15)*W/12,horizon+20+(i%3)*8,80,11,'#ffffff4e');
+ function quadRoad(a,b,width=4){let dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,ox=dz/l*width*.5,oz=-dx/l*width*.5;
+  return [[a[0]-ox,.015,a[1]-oz],[b[0]-ox,.015,b[1]-oz],[b[0]+ox,.015,b[1]+oz],[a[0]+ox,.015,a[1]+oz]]}
+ const roads=[[[0,31],[0,-40],5.3], [[-11,25],[-11,-26],3.75],[[11,25],[11,-26],3.75]];
+ for(let z of [-19,-11,0,11,19])roads.push([[-20,z],[20,z],3.6]);
+ for(let road of roads){let a=road[0],b=road[1],n=24;for(let j=0;j<n;j++){let t=j/n,u=(j+1)/n,aa=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],bb=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];poly(quadRoad(aa,bb,road[2]),j%3===0?'#a5a49d':'#a0a9a4','#dbe6de',.45)}}
+ // Cobblestone joints follow the true perspective but don't overwhelm the route.
+ for(let road of roads){let a=road[0],b=road[1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),nx=dz/len,nz=-dx/len;
+ for(let j=0;j<Math.ceil(len/1.6);j++){let t=(j+.6)*1.6/len;if(t>=1)break;let xx=a[0]+dx*t,zz=a[1]+dz*t,w=road[2]*.43;
+ seg([xx-nx*w,.038,zz-nz*w],[xx+nx*w,.038,zz+nz*w],'#d4dfe08e',.75);
+ if(j%2===0){seg([xx,.035,zz],[xx+dx/len*.85,.035,zz+dz/len*.85],'#788c928c',.75)}}}
+ // Irregular, staggered stones bring the central avenue closer to an old wizard-village lane.
+ for(let i=0;i<43;i++){
+  let t=(i+.45)/43,zz=29-67*t;
+  for(let lane=-2;lane<=2;lane++){
+   let x=lane*.89+((i%2)? .35:0),z=zz+.15*((i+lane+9)%3);
+   poly([[x-.39,.042,z-.63],[x+.36,.042,z-.56],[x+.43,.042,z+.58],[x-.40,.042,z+.61]],
+        ['#b2b4a9','#a3aa9f','#b7b9b0','#96a39d'][(i*3+lane+16)%4], '#84958c72',.43);
+  }
+ }
+ // Snow-mounded plaza with a big festive fir near its center.
+ const cen=P([0,0,0]);if(cen){oval(cen.x,cen.y,Math.min(190,450/Math.max(1,cen.depth)),Math.min(65,110/Math.max(1,cen.depth)),'#f9faf3b0')}
+ // Tiny warm fairy-light ribbons above the lane.
+ function ribbon(z){let a=P([-3.5,4.55,z]),b=P([3.5,4.55,z]);if(!a||!b||a.depth>75)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+Math.min(28,85/a.depth),b.x,b.y);ctx.strokeStyle='#b69269cc';ctx.lineWidth=1.2;ctx.stroke();for(let i=0;i<7;i++){let t=i/6,px=a.x*(1-t)+b.x*t,py=a.y*(1-t)+b.y*t+Math.min(28,85/a.depth)*Math.sin(t*PI)*.5;spot(px,py,Math.min(20,290/a.depth));oval(px,py,2.4,2.4,i%2?'#ffdb85':'#fff4bf')}}
+ for(let z of [-19,-7,8,19])ribbon(z);
+ // Everything is painter-sorted so buildings and trees overlap correctly while walking.
+ let cam=cameraState();const nodes=[];
+ for(let h of houses)nodes.push({x:h.x,z:h.z,kind:'house',obj:h});
+ for(let t of worldTrees)nodes.push({x:t.x,z:t.z,kind:'pine',obj:t});
+ for(let z=-25;z<=24;z+=6){for(let x of [-2.8,2.8])nodes.push({x,z:z+(z%12===0?.8:-.8),kind:'lamp'})}
+ for(let z of [-18,-8,8,18])for(let x of [-11,11])nodes.push({x,z,kind:'lamp'});
+ nodes.push({x:-3.4,z:6.4,kind:'owl'});nodes.push({x:0,z:-29.3,kind:'gate'});nodes.push({x:-21.25,z:0,kind:'library'});nodes.push({x:21.25,z:0,kind:'concert'});
+ nodes.push({x:0,z:-38,kind:'academy'});
+ nodes.push({x:0,z:0,kind:'xmas'});
+ nodes.sort((a,b)=>Math.hypot(b.x-cam.x,b.z-cam.z)-Math.hypot(a.x-cam.x,a.z-cam.z));
+ function gothicWindow(Q,xx,yy,zz,ww=.8,hh=1.14,shine=true){
+  // Tall pointed arch window with glazed upper peak, dark tracery and inner gold light.
+  const outline=[[xx-ww*.52,yy,zz],[xx+ww*.52,yy,zz],[xx+ww*.52,yy+hh*.72,zz],[xx,yy+hh,zz],[xx-ww*.52,yy+hh*.72,zz]];
+  const proj=outline.map(v=>P(Q(...v)));if(proj.some(p=>!p))return;
+  ctx.beginPath();proj.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle='#5b5148';ctx.fill();ctx.strokeStyle='#ecdfc8';ctx.lineWidth=1.5;ctx.stroke();
+  const cx=proj.reduce((s,p)=>s+p.x,0)/5,cy=proj.reduce((s,p)=>s+p.y,0)/5;
+  let minx=Math.min(...proj.map(p=>p.x)),maxx=Math.max(...proj.map(p=>p.x)),miny=Math.min(...proj.map(p=>p.y)),maxy=Math.max(...proj.map(p=>p.y));
+  ctx.save();ctx.clip();if(shine)spot(cx,cy,Math.max(12,(maxx-minx)*1.85));ctx.fillStyle=shine?'#f9cb75':'#b8d2de';ctx.globalAlpha=.92;ctx.fillRect(minx+2,miny+2,maxx-minx-4,maxy-miny-4);ctx.globalAlpha=1;ctx.restore();
+  const mid=P(Q(xx,yy,zz+.012)),midTop=P(Q(xx,yy+hh*.88,zz+.012));if(mid&&midTop){ctx.strokeStyle='#79523e';ctx.lineWidth=1.9;ctx.beginPath();ctx.moveTo(mid.x,mid.y);ctx.lineTo(midTop.x,midTop.y);ctx.stroke()}
+  seg(Q(xx-ww*.4,yy+hh*.38,zz+.015),Q(xx+ww*.4,yy+hh*.38,zz+.015),'#805d47',1.8);
+ }
+ function drawHouse(q){let {day,rot,w:w0,d:d0,h:height,ridge}=q,ww=w0/2,zz=d0/2;
+ const co=['#ecd9bc','#d4b8ac','#d3dfd1','#c9ccd7','#ead9c5','#d8c6c1'][day%6];
+ const side=['#b8b2ae','#bda7a0','#b9cac2','#aeb6c5','#c6b8a7','#b8a9ab'][day%6];
+ const roof=['#5a788b','#854b5a','#3e706d','#73546f','#58736e'][day%5];
+ const roofLit=['#8aa5ad','#b27078','#689997','#98748f','#78988c'][day%5];
+ const Q=(x,y,z)=>world(q.x,q.z,rot,x,y,z);
+ const front=zz+.075;
+ let v0=P(Q(0,0,0));if(!v0)return;
+ // Soft blue snow shadow under footprint. Preserve the pale snow on either side of road.
+ oval(v0.x,v0.y,Math.min(180,720/v0.depth),Math.min(32,140/v0.depth),'#78919a25');
+ // Facade, pastel stone side walls and a dark timber foundation.
+ poly([Q(-ww,0,-zz),Q(-ww,0,zz),Q(-ww,height,zz),Q(-ww,height,-zz)],side,'#9babb0',.85);
+ poly([Q(ww,0,zz),Q(ww,0,-zz),Q(ww,height,-zz),Q(ww,height,zz)],'#a5b8b4','#8d9f9e',.9);
+ poly([Q(-ww,0,zz),Q(ww,0,zz),Q(ww,height,zz),Q(-ww,height,zz)],co,'#ac9788',1.25);
+ poly([Q(-ww,0,front),Q(ww,0,front),Q(ww,.24,front),Q(-ww,.24,front)],'#9e8d80');
+ // Half-timbered medieval beams, diagonal braces and mellow stone corners.
+ for(let s of [-1,1]){
+  let xx=s*(ww-.22);
+  seg(Q(xx,.38,front+.013),Q(xx,height-.12,front+.013),'#816a60',Math.max(1,5.5/v0.depth*40));
+  seg(Q(s*(ww-.24),height*.35,front+.015),Q(s*(ww-1.10),height*.57,front+.015),'#9a7f68',2.4);
+ }
+ for(let yy of [height*.54,height-.15])seg(Q(-ww+.15,yy,front+.02),Q(ww-.15,yy,front+.02),'#a48c77',2.2);
+ // Triangular gable with ornate cross beams.
+ poly([Q(-ww,height,front),Q(ww,height,front),Q(0,ridge-.10,front)],co,'#9f857a',1.4);
+ seg(Q(-ww*.72,height+.12,front+.015),Q(0,ridge-.25,front+.015),'#957d6d',2.2);
+ seg(Q(0,ridge-.25,front+.015),Q(ww*.72,height+.12,front+.015),'#957d6d',2.2);
+ // Arched wooden entrance with a tiny stone porch and red berry wreath.
+ const door=[[ -.57,.20,front+.037 ],[.57,.20,front+.037],[.57,1.56,front+.037],[.43,1.76,front+.037],[0,1.92,front+.037],[-.43,1.76,front+.037],[-.57,1.56,front+.037]];
+ poly(door.map(v=>Q(...v)),'#654738','#d4b88e',1.7);
+ for(let xx of [-.35,.35])seg(Q(xx,.24,front+.047),Q(xx,1.55,front+.047),'#97745a',1);
+ let knob=P(Q(.36,1.00,front+.06));if(knob)oval(knob.x,knob.y,Math.max(1.5,90/knob.depth),Math.max(1.5,90/knob.depth),'#f7d58a');
+ let wreath=P(Q(-.10,1.39,front+.08));if(wreath){let wr=Math.max(2,180/wreath.depth);ctx.strokeStyle='#417b64';ctx.lineWidth=Math.max(1,wr*.5);ctx.beginPath();ctx.arc(wreath.x,wreath.y,wr,0,7);ctx.stroke();oval(wreath.x+wr*.7,wreath.y+wr*.6,wr*.33,wr*.33,'#c4414f')}
+ for(let xx of [-1.22,1.22])gothicWindow(Q,xx,1.25,front+.07,.75,1.13,true);
+ gothicWindow(Q,0,height-.32,front+.07,.56,.63,true);
+ // Timber window sills with snow caps.
+ for(let xx of [-1.22,1.22]){
+  seg(Q(xx-.48,1.25,front+.13),Q(xx+.48,1.25,front+.13),'#8f7664',2.4);
+  seg(Q(xx-.51,2.41,front+.12),Q(xx+.51,2.41,front+.12),'#fcfcf1',2.3);
+ }
+ // Deep, steep roof with a genuine snowy ridge and lacy frost edge.
+ const r1=[Q(-ww-.33,height,zz+.33),Q(0,ridge,zz+.35),Q(0,ridge,-zz-.35),Q(-ww-.33,height,-zz-.35)];
+ const r2=[Q(0,ridge,zz+.35),Q(ww+.33,height,zz+.33),Q(ww+.33,height,-zz-.35),Q(0,ridge,-zz-.35)];
+ poly(r1,roof,'#eaf4f5',1.65);poly(r2,roofLit,'#e9f2f2',1.65);
+ // Roof tiles/lines suggest a Gothic fairy-tale roof without being too busy.
+ for(let j=1;j<=3;j++){
+  let t=j/4;seg(Q((-ww-.33)*(1-t),height+(ridge-height)*t,zz+.36),Q((-ww-.33)*(1-t),height+(ridge-height)*t,-zz-.35),'#d0e0e06b',.85);
+  seg(Q((ww+.33)*(1-t),height+(ridge-height)*t,zz+.36),Q((ww+.33)*(1-t),height+(ridge-height)*t,-zz-.35),'#d0e0e06b',.85)
+ }
+ seg(Q(-ww-.33,height+.05,zz+.38),Q(0,ridge+.08,zz+.38),'#fffdf4',3.2);
+ seg(Q(0,ridge+.08,zz+.38),Q(ww+.33,height+.05,zz+.38),'#fffdf4',3.2);
+ seg(Q(0,ridge+.05,zz+.4),Q(0,ridge+.05,-zz-.3),'#fffef7',2.6);
+ // Snow-sugar drips from the roof eaves.
+ for(let j=0;j<7;j++){let xx=-ww+(j+.35)*w0/7;if(j%2===0)seg(Q(xx,height-.035,front+.30),Q(xx,height-.12-((j%3)*.10),front+.30),'#f5fcfc',Math.max(1,3.8/v0.depth*35))}
+
+ // Kis padlástérablak és gazdagon díszített téglafal a régi varázslóházakon.
+ if(day%3!==2){let dx=-ww*.33,dz=-zz*.12,yy=height+(ridge-height)*.46;
+   poly([Q(dx-.48,yy-.24,dz),Q(dx+.48,yy-.24,dz),Q(dx+.36,yy+.44,dz),Q(dx-.36,yy+.44,dz)],'#f1e7d3','#faf6e9',1.1);
+   poly([Q(dx-.57,yy+.42,dz+.05),Q(dx,yy+1.00,dz+.05),Q(dx+.57,yy+.42,dz+.05)],roof,'#fcfff5',2.2);
+   gothicWindow(Q,dx,yy-.18,dz+.09,.38,.52,true);
+ }
+ // Műves hópárkány, a falon elszórt patinás kövek.
+ for(let t=0;t<4;t++){let left=-ww+.18+t*(w0-.36)/4;seg(Q(left,.42,front+.03),Q(left+.49,.42,front+.03),'#ede0ca',.8);
+   if(t%2)seg(Q(left+0.12,.42,front+.03),Q(left+.12,.70,front+.03),'#b6a58e',.7)}
+ if(day%5===1){const badge=P(Q(.0,height*.76,front+.08));if(badge&&badge.depth<67){let r=Math.max(2,Math.min(7,150/badge.depth));oval(badge.x,badge.y,r,r,'#c9a76b');ctx.fillStyle='#fdf1c9';ctx.font=`${Math.max(7,r*1.2)}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',badge.x,badge.y)}}
+ // Chimney with snowy cap, visible from high angle.
+ const chimney=[Q(ww*.4,height+.30,-zz*.20),Q(ww*.72,height+.30,-zz*.20),Q(ww*.72,height+1.35,-zz*.20),Q(ww*.4,height+1.35,-zz*.20)];
+ poly(chimney,'#b99d91','#f2e7d2',1.4);
+ seg(Q(ww*.36,height+1.39,-zz*.20),Q(ww*.79,height+1.39,-zz*.20),'#fffdfa',4);
+ // Wisps of smoke drifting gently above some chimneys.
+ if(day%3!==1)for(let sm=0;sm<3;sm++){
+  let y=height+1.6+sm*.42+Math.sin(now*.00050+day+sm)*.11,
+      sx=ww*.57+sm*.13+Math.sin(now*.00024+day)*.14;
+  let puff=P(Q(sx,y,-zz*.2));if(puff){ctx.globalAlpha=.31-sm*.075;oval(puff.x,puff.y,Math.max(1,180/puff.depth)*(1+sm*.17),Math.max(1,145/puff.depth)*(1+sm*.18),'#ffffff');ctx.globalAlpha=1}
+ }
+ if(day%4===0||day%4===3){
+  // Narrow pointed turret above one roof corner.
+  let tx=ww+.15,zt=-zz*.1;
+  poly([Q(tx-.4,height-.2,zt+.4),Q(tx+.4,height-.2,zt+.4),Q(tx+.28,height+1.35,zt+.3),Q(tx-.28,height+1.35,zt+.3)],'#d9d4c9','#adadad',1.1);
+  poly([Q(tx-.51,height+1.30,zt+.4),Q(tx,height+2.55,zt),Q(tx+.51,height+1.30,zt+.4)],roof,'#f4f4ef',1.7);
+  seg(Q(tx,height+2.52,zt+.08),Q(tx,height+3.12,zt+.08),'#9f8561',1.2)
+ }
+ // Warm lamp on the door, decorative shop placard on selected houses.
+ const lp=P(Q(-.85,1.65,front+.20));if(lp){spot(lp.x,lp.y,Math.min(22,400/lp.depth));oval(lp.x,lp.y,Math.max(1.8,150/lp.depth),Math.max(2.2,190/lp.depth),'#ffe3a0')}
+ if(day%6===0){let s=P(Q(.82,2.85,front+.2));if(s&&s.depth<47){let rad=Math.min(37,420/s.depth);ctx.save();ctx.translate(s.x,s.y);ctx.fillStyle='#3e665c';ctx.strokeStyle='#d5c293';ctx.lineWidth=1.9;ctx.beginPath();ctx.roundRect(-rad,0,rad*2,rad*.86,4);ctx.fill();ctx.stroke();ctx.fillStyle='#fff4d7';ctx.font=`${Math.max(8,rad*.36)}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦ MANÓ ✦',0,rad*.43);ctx.restore()}}
+ }
+ function pine(t,holiday=false){let base=P([t.x,0,t.z]),top=P([t.x,t.h,t.z]);if(!base||!top||(mode==='walk'&&!holiday&&base.depth<10))return;let ht=base.y-top.y;if(ht<2)return;let ww=ht*.43;
+ oval(base.x,base.y,ww*.56,ww*.09,'#879fa837');ctx.strokeStyle='#725d4b';ctx.lineWidth=Math.max(1,ww*.12);ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(base.x,base.y-ht*.33);ctx.stroke();
+ for(let i=0;i<4;i++){let t0=i/4,apex=top.y+ht*(.11+i*.18),by=top.y+ht*(.48+i*.16),breadth=ww*(.46+i*.18);
+ ctx.beginPath();ctx.moveTo(base.x,apex);ctx.quadraticCurveTo(base.x-breadth*.35,apex+ht*.12,base.x-breadth,by);ctx.quadraticCurveTo(base.x,by-ht*.065,base.x+breadth,by);ctx.quadraticCurveTo(base.x+breadth*.3,apex+ht*.14,base.x,apex);ctx.closePath();ctx.fillStyle=['#316c5e','#265d54','#24564f','#1f5048'][i];ctx.fill();ctx.strokeStyle='#dbe8df';ctx.lineWidth=1;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(base.x,apex+ht*.05);ctx.quadraticCurveTo(base.x-breadth*.55,by-ht*.065,base.x-breadth*.78,by-ht*.02);ctx.quadraticCurveTo(base.x-breadth*.21,by-ht*.09,base.x,apex+ht*.05);ctx.fillStyle='#f8fcf0';ctx.fill();
+ }
+ if(holiday){let N=22;for(let i=0;i<N;i++){let y=top.y+ht*(.17+.69*((i*17)%N)/N),r=ww*.68*((y-top.y)/ht),x=base.x+Math.sin(i*2.399)*r;let c=['#ffd880','#ffb18e','#bfe2d7'][i%3];spot(x,y,Math.max(3,ht*.032));oval(x,y,Math.max(1,ht*.013),Math.max(1,ht*.013),c)}
+ ctx.fillStyle='#ffecac';ctx.save();ctx.translate(top.x,top.y);ctx.beginPath();let sz=Math.min(17,Math.max(3,ht*.12));for(let j=0;j<10;j++){let a=j*PI/5-PI/2,r=j%2?sz*.43:sz;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}
+ }
+ function lantern(x,z){let a=P([x,0,z]),b=P([x,3.45,z]);if(!a||!b)return;let len=a.y-b.y;if(len<2)return;
+ seg([x,0,z],[x,3.05,z],'#745846',Math.max(1.5,len*.05));
+ let R=Math.max(2,Math.min(14,len*.13));spot(b.x,b.y,Math.max(10,R*6));
+ ctx.beginPath();ctx.moveTo(b.x-R,b.y-R*.35);ctx.lineTo(b.x+R,b.y-R*.35);ctx.lineTo(b.x+R*.68,b.y+R);ctx.lineTo(b.x-R*.68,b.y+R);ctx.closePath();ctx.fillStyle='#ffdd92';ctx.fill();ctx.strokeStyle='#78624e';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.moveTo(b.x-R*1.25,b.y-R*.38);ctx.lineTo(b.x,b.y-R*1.6);ctx.lineTo(b.x+R*1.25,b.y-R*.38);ctx.closePath();ctx.fillStyle='#76615a';ctx.fill();oval(b.x,b.y+R*.18,R*.24,R*.35,'#fff7c0')
+ }
+ function academy(){const Q=(x,y,z)=>[x,y,z-38];const base=P(Q(0,0,0));if(!base)return;
+ // Medieval academy gate with three towers and snow-laden spires.
+ let s=Math.max(.35,Math.min(2.5,145/base.depth));
+ poly([Q(-6,0,0),Q(6,0,0),Q(6,8,0),Q(-6,8,0)],'#afb8bf','#e3e7e7',1.2);
+ poly([Q(-6,8,0),Q(0,11,0),Q(6,8,0)],'#58657b','#f2f5ee',2);
+ for(let k of [-5.8,0,5.8]){let up=(k===0?14:12);
+ poly([Q(k-1.45,0,1),Q(k+1.45,0,1),Q(k+1.45,up,1),Q(k-1.45,up,1)],'#9eacb4','#d4dce0',1.2);
+ poly([Q(k-1.83,up,1),Q(k,up+6,1),Q(k+1.83,up,1)],k===0?'#6c6176':'#586f79','#f4f2e6',2);
+ for(let yy of [4,7,10]){let p=P(Q(k,yy,1.2));if(p){let sz=Math.max(1,65/p.depth);spot(p.x,p.y,sz*5);ctx.fillStyle='#ffe2a1';ctx.fillRect(p.x-sz*.5,p.y-sz*1.2,sz,sz*2.4)}}
+ }
+ for(let x of [-3.3,3.3])gothicWindow((xx,yy,zz)=>Q(xx,yy,zz),x,4.4,1.2,1.1,2.8,true);
+ }
+
+ function drawOwl(){const head=P([-3.4,3.25,6.4]),branch=P([-3.4,1.3,6.4]);if(!head||!branch||head.depth>85)return;
+  let r=Math.max(4,Math.min(22,400/head.depth));spot(head.x,head.y,r*2.7);
+  ctx.strokeStyle='#70563c';ctx.lineWidth=Math.max(2,r*.18);ctx.beginPath();ctx.moveTo(branch.x-r*2,branch.y+r*3);ctx.lineTo(branch.x+r*2,branch.y+r*3);ctx.stroke();
+  oval(head.x,head.y+r*.44,r*.94,r*1.16,'#9b7259');oval(head.x,head.y-r*.42,r*.84,r*.83,'#b59270');
+  ctx.beginPath();ctx.moveTo(head.x-r*.84,head.y-r*.82);ctx.lineTo(head.x-r*.58,head.y-r*1.49);ctx.lineTo(head.x-r*.25,head.y-r*.98);ctx.moveTo(head.x+r*.84,head.y-r*.82);ctx.lineTo(head.x+r*.58,head.y-r*1.49);ctx.lineTo(head.x+r*.25,head.y-r*.98);ctx.fillStyle='#aa8465';ctx.fill();ctx.strokeStyle='#9e7051';ctx.lineWidth=Math.max(1.3,r*.2);ctx.stroke();
+  for(let s of [-1,1]){oval(head.x+s*r*.36,head.y-r*.4,r*.34,r*.42,'#fff6d8');oval(head.x+s*r*.36,head.y-r*.38,r*.15,r*.2,'#303a3b');oval(head.x+s*r*.38,head.y-r*.45,r*.05,r*.05,'white')}
+  ctx.beginPath();ctx.moveTo(head.x-r*.13,head.y-r*.15);ctx.lineTo(head.x+r*.13,head.y-r*.15);ctx.lineTo(head.x,head.y+r*.14);ctx.closePath();ctx.fillStyle='#ebb75a';ctx.fill();
+  oval(head.x,head.y+r*.9,r*.33,r*.27,'#f3e5c4');ctx.fillStyle='#fef4d4';ctx.fillRect(head.x-r*.3,head.y+r*.88,r*.6,r*.35);
+ }
+ function drawGate(){const z=-29.3;let mid=P([0,2.7,z]);if(!mid||mid.depth>115)return;
+  for(let side of [-1,1]){
+   poly([[side*1.42,0,z],[side*2.12,0,z],[side*2.12,5,z],[side*1.42,5,z]],'#a7afad','#ebe7dc',1.5);
+   for(let h of [1.2,2.5,3.75,4.7])seg([side*1.43,h,z+.02],[side*2.1,h,z+.02],'#e2e0d9',1);
+  }
+  poly([[-2.35,4.55,z],[2.35,4.55,z],[1.68,6.05,z],[0,6.9,z],[-1.68,6.05,z]],'#6e8092','#f9f4e3',2);
+  let a=P([-1.40,.13,z-.13]),b=P([1.40,4.66,z-.13]);if(a&&b){let xx=(a.x+b.x)*.5,yy=(a.y+b.y)*.5,rx=Math.abs(b.x-a.x)*.53,ry=Math.abs(b.y-a.y)*.54;
+   if(rx>1&&ry>2){let g=ctx.createRadialGradient(xx,yy,1,xx,yy,Math.max(rx,ry));g.addColorStop(0,'#e5ddc8d9');g.addColorStop(.4,'#7cbbbeae');g.addColorStop(1,'#3c5f78cc');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(xx,yy,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#efdfb6';ctx.lineWidth=2;ctx.stroke();
+    let spin=now*.0008;for(let i=0;i<9;i++){let t=i/9*Math.PI*2+spin,p=xx+Math.cos(t)*rx*.6,q=yy+Math.sin(t)*ry*.58;oval(p,q,Math.max(1,rx*.04),Math.max(1,rx*.04),'#fff4c1')}}}
+  let rune=P([0,6.35,z+.13]);if(rune){spot(rune.x,rune.y,14);ctx.font=`${Math.max(12,Math.min(24,240/rune.depth))}px Georgia`;ctx.fillStyle='#f7eac8';ctx.textAlign='center';ctx.fillText('✧',rune.x,rune.y+5)}
+ }
+ function drawLibrary(){
+  // Old stone reading hall with snow-capped gables, lanterns and a gilded book sign.
+  const cx=-21.25,cz=0,rot=Math.PI/2,w=6.9,d=5.5,h=5.2,ridge=9.6,fw=d*.5;
+  const Q=(x,y,z)=>world(cx,cz,rot,x,y,z);
+  let front=[[ -w/2,0,fw],[w/2,0,fw],[w/2,h,fw],[-w/2,h,fw]];
+  poly(front.map(a=>Q(...a)),'#d7c2a8','#9e8976',1.8);
+  poly([[w/2,0,-fw],[w/2,0,fw],[w/2,h,fw],[w/2,h,-fw]].map(a=>Q(...a)),'#b7b2ad','#e6dac7',1.3);
+  poly([[-w/2,0,-fw],[-w/2,0,fw],[-w/2,h,fw],[-w/2,h,-fw]].map(a=>Q(...a)),'#b7aba2','#e1d6cb',1.3);
+  poly([[-w/2,h,fw],[0,ridge,fw],[0,ridge,-fw],[-w/2,h,-fw]].map(a=>Q(...a)),'#554f67','#f5eff0',2.2);
+  poly([[0,ridge,fw],[w/2,h,fw],[w/2,h,-fw],[0,ridge,-fw]].map(a=>Q(...a)),'#70627d','#f6f1ea',2.2);
+  poly([[-w/2,h,fw],[w/2,h,fw],[0,ridge,fw]].map(a=>Q(...a)),'#c7bdaf','#f6e8d4',2);
+  seg(Q(-w/2,h+.10,fw+.02),Q(0,ridge+.15,fw+.04),'#fff9f0',6);
+  seg(Q(0,ridge+.15,fw+.04),Q(w/2,h+.10,fw+.02),'#fff9f0',6);
+  // Tudor cross-timbers.
+  for(let xx of [-3.1,3.1])seg(Q(xx,.15,fw+.04),Q(xx,h-.14,fw+.04),'#726452',3);
+  seg(Q(-3.2,3.4,fw+.05),Q(3.2,3.4,fw+.05),'#7a695d',3);
+  for(let xx of [-2.2,2.2]){
+   poly([[xx-.45,1.55,fw+.09],[xx+.45,1.55,fw+.09],[xx+.45,2.9,fw+.09],[xx,3.35,fw+.09],[xx-.45,2.9,fw+.09]].map(a=>Q(...a)),'#ffe9a8','#8e6949',3);
+   seg(Q(xx,1.65,fw+.13),Q(xx,3.20,fw+.13),'#78604d',2);
+   seg(Q(xx-.4,2.3,fw+.13),Q(xx+.4,2.3,fw+.13),'#78604d',2);
+  }
+  poly([[-.95,0,fw+.14],[.95,0,fw+.14],[.95,2.7,fw+.14],[0,3.4,fw+.14],[-.95,2.7,fw+.14]].map(a=>Q(...a)),'#664c3d','#ecd7a8',3);
+  seg(Q(-.6,.6,fw+.17),Q(.6,.6,fw+.17),'#aa885e',1.8);
+  seg(Q(-.6,1.25,fw+.17),Q(.6,1.25,fw+.17),'#aa885e',1.8);
+  let badge=P(Q(0,4.35,fw+.2));if(badge&&badge.depth<100){let fs=Math.max(9,Math.min(17,250/badge.depth));ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${fs}px Georgia`;ctx.shadowColor='#38252dcc';ctx.shadowBlur=6;ctx.fillStyle='#ffefa9';ctx.fillText('✦ KÖNYVTÁR ✦',badge.x,badge.y);ctx.restore()}
+  // Upper attic round window + crest.
+  let top=P(Q(0,6.65,fw+.09));if(top&&top.depth<90){let r=Math.max(5,Math.min(18,245/top.depth));spot(top.x,top.y,r*2);oval(top.x,top.y,r,r,'#e6be78');ctx.save();ctx.font=`${Math.max(11,r*1.35)}px Georgia`;ctx.fillStyle='#4d4165';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✧',top.x,top.y);ctx.restore()}
+  let L=P(Q(-3.3,3.1,fw+.25)),R=P(Q(3.3,3.1,fw+.25));for(let p of [L,R])if(p&&p.depth<80){spot(p.x,p.y,Math.max(12,420/p.depth));oval(p.x,p.y,Math.max(2,80/p.depth),Math.max(3,135/p.depth),'#ffdf95')}
+  // Snow-covered stone steps leading toward the nearest side street.
+  poly([[-1.45,.07,fw+.2],[1.45,.07,fw+.2],[1.7,.07,fw+2.25],[-1.7,.07,fw+2.25]].map(a=>Q(...a)),'#b9c9c4','#f8f6df',1);
+ }
+
+ function drawConcertHall(){
+  // Snow-covered Gothic music hall, opposite the library: arches, bell tower, musical stained glass.
+  const cx=21.25,cz=0,rot=-Math.PI/2,w=7.1,d=5.8,h=5.8,ridge=10.4,front=d*.5;
+  const Q=(x,y,z)=>world(cx,cz,rot,x,y,z);
+  poly([[-w/2,0,front],[w/2,0,front],[w/2,h,front],[-w/2,h,front]].map(a=>Q(...a)),'#e1c8b3','#977f6b',1.8);
+  for(let side of [-1,1])poly([[side*w/2,0,-front],[side*w/2,0,front],[side*w/2,h,front],[side*w/2,h,-front]].map(a=>Q(...a)),'#c7c0b9','#e9d8bd',1.5);
+  poly([[-w/2,h,front],[0,ridge,front],[0,ridge,-front],[-w/2,h,-front]].map(a=>Q(...a)),'#5b516d','#fff6f1',2);
+  poly([[0,ridge,front],[w/2,h,front],[w/2,h,-front],[0,ridge,-front]].map(a=>Q(...a)),'#735866','#faf0e3',2);
+  poly([[-w/2,h,front],[w/2,h,front],[0,ridge,front]].map(a=>Q(...a)),'#d7c2b9','#fff1d2',2);
+  for(let x of [-3.45,3.45])seg(Q(x,.1,front+.03),Q(x,h-.1,front+.03),'#786252',3);
+  seg(Q(-3.3,3.55,front+.07),Q(3.3,3.55,front+.07),'#8f6c55',3);
+  // Warm Gothic windows.
+  for(let x of [-2.25,2.25]){
+   poly([[x-.48,1.52,front+.12],[x+.48,1.52,front+.12],[x+.48,3.02,front+.12],[x,3.62,front+.12],[x-.48,3.02,front+.12]].map(a=>Q(...a)),'#ffe7a7','#745868',3);
+   seg(Q(x,1.62,front+.17),Q(x,3.45,front+.17),'#71505a',2);
+   seg(Q(x-.42,2.4,front+.18),Q(x+.42,2.4,front+.18),'#71505a',2);
+  }
+  poly([[-1.0,0,front+.18],[1.0,0,front+.18],[1,2.75,front+.18],[0,3.5,front+.18],[-1,2.75,front+.18]].map(a=>Q(...a)),'#64463f','#e9c88d',3);
+  seg(Q(0,.3,front+.20),Q(0,3.25,front+.20),'#a88761',2);
+  // Rose window with musical crest.
+  let rose=P(Q(0,7.37,front+.09));if(rose&&rose.depth<110){let r=Math.max(6,Math.min(23,300/rose.depth));spot(rose.x,rose.y,r*2.7);oval(rose.x,rose.y,r,r,'#edd19e');oval(rose.x,rose.y,r*.78,r*.78,'#5c526f');ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(14,r*1.35)}px Georgia`;ctx.fillStyle='#ffedb9';ctx.fillText('♫',rose.x,rose.y);ctx.restore()}
+  let badge=P(Q(0,4.6,front+.17));if(badge&&badge.depth<100){let fs=Math.max(8,Math.min(16,220/badge.depth));ctx.save();ctx.textAlign='center';ctx.font=`bold ${fs}px Georgia`;ctx.fillStyle='#ffeab4';ctx.shadowColor='#38202d';ctx.shadowBlur=6;ctx.fillText('✦ HANGVERSENY ✦',badge.x,badge.y);ctx.restore()}
+  // Four slender illuminated spires, brass caps, broad stone stairs.
+  for(let x of [-2.78,2.78]){
+    seg(Q(x,h+.1,front-.10),Q(x,h+2.7,front-.10),'#c4b8af',5);
+    seg(Q(x-.33,h+2.0,front-.10),Q(x,h+3.45,front-.10),'#c7a779',2);
+    seg(Q(x+.33,h+2.0,front-.10),Q(x,h+3.45,front-.10),'#c7a779',2);
+    let lanternP=P(Q(x,3.55,front+.2));if(lanternP&&lanternP.depth<100){spot(lanternP.x,lanternP.y,Math.max(9,340/lanternP.depth));oval(lanternP.x,lanternP.y,Math.max(2,80/lanternP.depth),Math.max(3,120/lanternP.depth),'#ffe3aa')}
+  }
+  poly([[-1.6,.06,front+.18],[1.6,.06,front+.18],[1.95,.06,front+2.15],[-1.95,.06,front+2.15]].map(a=>Q(...a)),'#b9c9c4','#fff9ec',1.4);
+ }
+
+ for(let node of nodes){let a=P([node.x,0,node.z]);if(!a||a.depth>180||a.x< -450||a.x>W+450)continue;
+ if(node.kind==='house')drawHouse(node.obj);
+ else if(node.kind==='owl')drawOwl();
+ else if(node.kind==='library')drawLibrary();
+ else if(node.kind==='concert')drawConcertHall();
+ else if(node.kind==='gate')drawGate();
+ else if(node.kind==='pine')pine(node.obj,false);
+ else if(node.kind==='lamp')lantern(node.x,node.z);
+ else if(node.kind==='academy')academy();
+ else if(node.kind==='xmas')pine({x:0,z:0,h:9.6},true);
+ }
+ // A touch of soft foreground snow creates a storybook edge but stays behind the UI.
+ let vign=ctx.createLinearGradient(0,H*.82,0,H);vign.addColorStop(0,'#ffffff00');vign.addColorStop(1,'#fbfff326');ctx.fillStyle=vign;ctx.fillRect(0,H*.82,W,H*.18);
+}
+
+
+/* Új bejárható helyszínek: bagolyposta, titkos átjáró, varázspince, mesekönyv és rajzműhely. */
+const secretLocations={owl:[-3.4,3.5,6.4],passage:[0,5.1,-29.3]};
+let questView='owl',secretPrevFocus=null,secretDrawingColor='#344b57';
+function updateSecretMarkers(){for(let [key,id] of [['owl','owlPin'],['passage','gatePin']]){let b=$(id),p=project(secretLocations[key]);if(!b)continue;if(!p||p.depth>(mode==='walk'?33:130)||p.x<42||p.x>canvas.clientWidth-48||p.y<95||p.y>canvas.clientHeight-85){b.hidden=true;continue}b.hidden=false;b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.opacity=mode==='walk'?Math.max(.5,Math.min(1,(35-p.depth)/16)):1}}
+const libraryLocation=[-21.25,4.8,0];
+function updateLibraryMarker(){let b=$('libraryPin');if(!b)return;let p=project(libraryLocation);if(!p||p.depth>(mode==='walk'?35:130)||p.x<42||p.x>canvas.clientWidth-48||p.y<95||p.y>canvas.clientHeight-85){b.hidden=true;return}b.hidden=false;b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.opacity=mode==='walk'?Math.max(.5,Math.min(1,(36-p.depth)/16)):1}
+const secretTitles={owl:['🦉','Bagolyposta'],passage:['🗝️','A rejtett átjáró'],cellar:['🔮','A varázspince'],story:['📖','Az utolsó lámpás'],draw:['🎨','A varázslatos rajzműhely']};
+const cipherMap=[['✦','A'],['◈','M'],['☾','E'],['❄','S'],['♣','K'],['✿','U'],['☀','L'],['◆','C']];
+function openSecret(view){if(!$('secretBackdrop').classList.contains('show'))secretPrevFocus=document.activeElement;$('secretBackdrop').classList.add('show');$('secretBackdrop').setAttribute('aria-hidden','false');setQuestView(view);$('secretClose').focus();}
+function closeSecret(){let d=$('secretBackdrop');if(!d.classList.contains('show'))return;d.classList.remove('show');d.setAttribute('aria-hidden','true');if(secretPrevFocus?.focus)secretPrevFocus.focus();}
+function setQuestView(view){questView=view;const [icon,title]=secretTitles[view];$('secretEmoji').textContent=icon;$('secretHeading').textContent=title;const tabs=$('questTabs');tabs.replaceChildren();for(let key of ['owl','passage','cellar','story','draw']){let b=document.createElement('button');b.textContent=secretTitles[key][0]+' '+({owl:'Levél',passage:'Átjáró',cellar:'Pince',story:'Mese',draw:'Rajz'}[key]);b.className=key===view?'active':'';b.onclick=()=>setQuestView(key);tabs.appendChild(b)}
+ const body=$('secretBody');
+ if(view==='owl'){body.innerHTML=`
+ <div class="letterScene"><span class="owlIllustration" role="img" aria-label="Bagoly levéllel">🦉✉️</span><p class="lead">Hanga, a falu postásbaglya levelet hozott! A levélben egy titkos mondat lapul. Meg tudod fejteni, mielőtt belépsz az átjáróba?</p></div>
+ <div class="parchment"><h3>✉️ A betűvarázs</h3><p>Minden jel egy betűt jelent. Olvasd össze a jeleket, a <b>/</b> pedig a szavak közötti helyet jelöli!</p>
+ <div class="cipherKey">${cipherMap.map(([s,l])=>`<div><span>${s}</span><strong>= ${l}</strong></div>`).join('')}</div><div class="cipherString" aria-label="Titkosírás jelekkel">✦ / ◈☾❄☾ / ✦ / ♣✿☀◆❄</div>
+ <label for="secretCipher"><b>Írd ide a megfejtett mondatot!</b></label><input id="secretCipher" autocomplete="off" placeholder="A megfejtés..." maxlength="60"/>
+ <div class="questRow"><button id="checkCipher">✨ Ellenőrzés</button><button id="cipherHint" class="secondary">💡 Kis tipp</button></div><div class="feedback" id="cipherFeedback" role="status"></div></div>
+ <p>Ha sikerült, keresd meg a falu végén a régi kőkaput! A bagoly üzenete segít a varázspincében is.</p>`;
+ $('secretCipher').value=safeGet('hopi_cipher_draft')||'';$('secretCipher').addEventListener('input',e=>safeSet('hopi_cipher_draft',e.target.value));
+ $('checkCipher').onclick=()=>{let entered=$('secretCipher').value.toLocaleUpperCase('hu-HU').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z]/g,'');let ok=entered==='AMESEAKULCS';$('cipherFeedback').textContent=ok?'🌟 Sikerült! A MESE A KULCS. A régi kőkapu most rád vár.':'Még nem egészen jó. Nézd végig újra a jeleket, és ellenőrizd a szóhatárokat!';$('cipherFeedback').className='feedback'+(ok?'':' error');if(ok)safeSet('hopi_cipher_solved','true')};
+ $('cipherHint').onclick=()=>{$('cipherFeedback').textContent='A mondat első szava egyetlen betű: A. Négy szóból áll.';$('cipherFeedback').className='feedback'};
+ } else if(view==='passage'){body.innerHTML=`<div class="tunnelScene"><h3 style="color:#fff4db">A régi kőkapu</h3><p>A hó alatt halványan izzanak a kövek. Mintha egy titkos folyosó nyílna mögöttük…</p></div><p class="lead">A faluban azt mesélik, hogy a varázspincét csak az találhatja meg, aki kíváncsi a történetekre. A kapun ez áll: <b>„A mese a kulcs.”</b></p><p>Mit gondolsz: miért lehet egy mese kulcs egy titkos helyhez? Mondd el a társadnak!</p><div class="questRow"><button id="enterCellar">🔮 Belépek a varázspincébe</button><button id="backToOwl" class="secondary">🦉 Vissza a bagoly leveléhez</button></div>`;
+ $('enterCellar').onclick=()=>setQuestView('cellar');$('backToOwl').onclick=()=>setQuestView('owl');
+ } else if(view==='cellar'){body.innerHTML=`<div class="cellarScene"><h3 style="color:#fff4df">A varázspince titkai</h3><p>Régi könyvek, csillagpor és egy üres lap vár rád a föld alatt.</p></div><p class="lead">Három tárgy hívogat. Válassz egyet! A varázspincében a szavaknak és a képzeletnek különleges erejük van.</p>
+ <div class="miniQuestGrid"><button id="pickBook"><span>📖</span>Mesekönyv<br/>Olvasd el!</button><button id="pickFeather"><span>🪶</span>Íróasztal<br/>Folytasd!</button><button id="pickArt"><span>🎨</span>Rajzműhely<br/>Rajzold le!</button></div><p>🌟 Együtt is dolgozhattok: egyikőtök olvas, a másik ötletel, a harmadik rajzol.</p><div class="questRow"><button id="toBigLibrary" type="button">📚 Irány a Varázskönyvtár!</button></div>`;
+ $('pickBook').onclick=()=>setQuestView('story');$('pickFeather').onclick=()=>{setQuestView('story');$('storyContinue')?.focus()};$('pickArt').onclick=()=>setQuestView('draw');$('toBigLibrary').onclick=()=>{closeSecret();openLibrary()};
+ } else if(view==='story'){body.innerHTML=`<h3>📖 Az utolsó lámpás</h3><div class="storyPaper">Amikor az első nagy hó leesett, Hópihefalva egyik lámpása kialudt. Lili manó megpróbálta újra meggyújtani, de a lámpa sötét maradt.<br><br>
+ Ekkor Hanga, a bagoly, egy megsárgult levelet ejtett a kezébe. A levélen furcsa jelek sorakoztak. Lili sokáig nézte őket, aztán felkiáltott:<br><br>
+ – Megvan! <i>A mese a kulcs!</i><br><br>
+ A manó elindult a régi kőkapuhoz. A kapu mögött apró pince rejtőzött. A polcon egy könyvet talált, benne pedig egy mesét egy elveszett csillagról. Lili hangosan felolvasta a történetet.<br><br>
+ Ahogy az utolsó mondat is elhangzott, a könyv lapjából aranyszínű fény szállt fel. A fény kirepült az ablakon, és meggyújtotta a falu utolsó lámpását.<br><br>
+ De a könyv legvégén még egy üres oldal várakozott…</div>
+ <h4>🔎 Olvasás után</h4><p>1. Miért indult Lili manó a kőkapuhoz?<br>2. Mit talált a pincében?<br>3. Szerinted miért volt üres a könyv utolsó oldala?</p><h4>✍️ Folytasd a mesét!</h4><label for="storyContinue">Írj 3–5 mondatot! Mi történik másnap reggel, amikor valaki kinyitja a könyvet?</label><textarea id="storyContinue" rows="6" placeholder="Másnap reggel..." spellcheck="true"></textarea><div class="questRow"><button id="saveStory">💾 A mesém mentése</button><button id="goDrawStory" class="secondary">🎨 Rajzold le a folytatást!</button></div><div id="storyFeedback" class="feedback" role="status"></div>`;
+ $('storyContinue').value=safeGet('hopi_story_continue')||'';$('storyContinue').oninput=e=>safeSet('hopi_story_continue',e.target.value);
+ $('saveStory').onclick=()=>{let val=$('storyContinue').value.trim();if(!val){$('storyFeedback').textContent='Előbb írj néhány mondatot a mesédhez!';return}let link=document.createElement('a');let blob=new Blob(['Az utolsó lámpás – az én folytatásom\n\n'+val],{type:'text/plain;charset=utf-8'});link.href=URL.createObjectURL(blob);link.download='Hopihefalu_sajat_mesem.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);$('storyFeedback').textContent='A mesédet szövegfájlként mentheted.'};
+ $('goDrawStory').onclick=()=>setQuestView('draw');
+ }else if(view==='draw'){body.innerHTML=`<h3>🎨 Rajzold le a mese következő jelenetét!</h3><p>Hogyan néz ki a varázspince, a titkos kapu vagy az elveszett csillag? Alkoss egy saját képet! Egérrel vagy érintéssel is rajzolhatsz.</p>
+ <div class="drawTools" id="paintTools"><button class="swatch active" data-color="#344b57" title="Sötétkék" aria-label="Sötétkék ceruza" style="background:#344b57"></button><button class="swatch" data-color="#ba4e59" title="Piros" aria-label="Piros ceruza" style="background:#ba4e59"></button><button class="swatch" data-color="#518471" title="Zöld" aria-label="Zöld ceruza" style="background:#518471"></button><button class="swatch" data-color="#e3ae47" title="Arany" aria-label="Arany ceruza" style="background:#e3ae47"></button><button class="swatch" data-color="#8565aa" title="Lila" aria-label="Lila ceruza" style="background:#8565aa"></button><button class="swatch" data-color="#ffffff" title="Radír" aria-label="Radír" style="background:#ffffff"></button></div><canvas id="questDrawing" width="760" height="335" aria-label="Rajzlap, egérrel vagy érintéssel használható"></canvas><div class="questRow"><button id="downloadDrawing">🖼️ Rajz mentése (PNG)</button><button class="secondary" id="clearDrawing">🧹 Rajz törlése</button><button class="secondary" id="backToStory">📖 Vissza a meséhez</button></div>`;
+ initQuestDrawing();$('backToStory').onclick=()=>setQuestView('story');
+ }
+}
+function initQuestDrawing(){const cv=$('questDrawing'),ctx=cv.getContext('2d');ctx.fillStyle='#fffefa';ctx.fillRect(0,0,cv.width,cv.height);let saved=safeGet('hopi_saved_drawing');if(saved){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,cv.width,cv.height);im.src=saved}
+ let drawing=false,last=null;const at=e=>{let b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height}};
+ const begin=e=>{e.preventDefault();drawing=true;last=at(e);cv.setPointerCapture(e.pointerId);ctx.fillStyle=secretDrawingColor;ctx.beginPath();ctx.arc(last.x,last.y,3.5,0,Math.PI*2);ctx.fill()};const move=e=>{if(!drawing)return;e.preventDefault();let p=at(e);ctx.strokeStyle=secretDrawingColor;ctx.lineWidth=7;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};const end=()=>{if(drawing){drawing=false;try{safeSet('hopi_saved_drawing',cv.toDataURL('image/png'))}catch(e){}}};
+ cv.addEventListener('pointerdown',begin);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ document.querySelectorAll('#paintTools .swatch').forEach(b=>{b.classList.toggle('active',b.dataset.color===secretDrawingColor);b.onclick=()=>{secretDrawingColor=b.dataset.color;document.querySelectorAll('#paintTools .swatch').forEach(n=>n.classList.toggle('active',n===b))}});
+ $('clearDrawing').onclick=()=>{if(!confirm('Törlöd a rajzot?'))return;ctx.fillStyle='#fffefa';ctx.fillRect(0,0,cv.width,cv.height);safeSet('hopi_saved_drawing','')};
+ $('downloadDrawing').onclick=()=>{const a=document.createElement('a');a.download='Hopihefalu_varazsrajz.png';a.href=cv.toDataURL('image/png');a.click()};
+}
+$('owlTop').onclick=()=>openSecret('owl');$('owlPin').onclick=()=>openSecret('owl');$('gatePin').onclick=()=>openSecret('passage');$('secretClose').onclick=closeSecret;$('secretBackdrop').addEventListener('click',e=>{if(e.target===$('secretBackdrop'))closeSecret()});
+
+
+/* Téli Varázskönyvtár – 11 önálló könyv a gyűjtemény meséihez.
+   A teljes szöveg az eredeti kiadó webhelyén olvasható; nincs jogosulatlan átvétel. */
+const librarySource='https://jatsszunk-egyutt.hu/teli-mesek/';
+const winterBooks=[
+ {title:'A kesztyű',author:'Népmese',icon:'🧤',color:'#78546a',find:'A kesztyű',teaser:'Egy elveszett kesztyű különös otthonná válik az erdőben.',task:'Kik fértek be a kesztyűbe? Rajzold le azt a három állatot, akire legjobban emlékszel!'},
+ {title:'A kismalac és a farkasok',author:'Népmese',icon:'🐷',color:'#926047',find:'A kismalac és a farkasok',teaser:'A kis ház gazdájának nagyon leleményesnek kell lennie.',task:'Melyik szereplő milyen tervet készített? Mondj el két eseményt időrendben!'},
+ {title:'Visszajött a répa',author:'Téli állatmese',icon:'🥕',color:'#607c5f',find:'Visszajött a répa',teaser:'Egy ajándék körbeutazza a havas erdőt.',task:'Kinek segítettek az állatok? Készíts képes eseménysort a répa útjáról!'},
+ {title:'Téli lakoma',author:'Erdei történet',icon:'🍲',color:'#937044',find:'Téli lakoma',teaser:'A havas erdő lakói egy meleg falat körül találkoznak.',task:'Sorolj fel három szereplőt! Te kit hívnál meg a téli lakomára?'},
+ {title:'Az első hó',author:'Nquist Gizella',icon:'🐇',color:'#50798a',find:'Nquist Gizella: Az első hó',teaser:'Az első hó izgalmas nyomokat és felfedeznivalót hoz.',task:'Miért érdekesek az állatnyomok? Meséld el, te mit vennél észre egy havas reggelen!'},
+ {title:'Holle anyó',author:'Népmese',icon:'❄️',color:'#6d6895',find:'Holle anyó',teaser:'Egy titokzatos világban még a hóesésnek is mesés magyarázata van.',task:'Melyik szereplő volt segítőkész? Keress két különbséget a két lány viselkedésében!'},
+ {title:'A didergő király',author:'Verses mese',icon:'👑',color:'#9c654f',find:'A didergő király',teaser:'Egy király hiába keres meleget, a megoldás egészen máshol rejtőzhet.',task:'Mitől múlik el a király didergése? Találj ki másik címet a verses meséhez!'},
+ {title:'Hó Kató',author:'Donászy Magda',icon:'⛄',color:'#477382',find:'Donászy Magda: Hó Kató',teaser:'Egy hókislány különleges téli barátságot hoz.',task:'Milyennek képzelted Hó Katót? Rajzold le, és adj nevet egy saját hófigurának!'},
+ {title:'A boldog hóember',author:'Mester Györgyi',icon:'☃️',color:'#89607a',find:'Mester Györgyi: A boldog hóember',teaser:'Egy hóember kíváncsi arra, vajon mi tesz boldoggá másokat.',task:'Mi okozta a hóember boldogságát? Beszélgessetek arról, mi ad örömöt nekünk!'},
+ {title:'Picinke és a kisvasút',author:'Mester Györgyi',icon:'🐦',color:'#4b736b',find:'Mester Györgyi: Picinke és a kisvasút',teaser:'Egy apró madár érdekes meglepetésre bukkan a téli ablakban.',task:'Mi segíthet a madaraknak télen? Írj két ötletet, vagy rajzolj madáretetőt!'},
+ {title:'Tavaszi hóember',author:'Mester Györgyi',icon:'🌼',color:'#796b9b',find:'Mester Györgyi: Tavaszi hóember',teaser:'Vajon találkozhat valaki hóemberrel a tavaszi születésnapján?',task:'Hogyan lehet megőrizni egy téli emléket? Folytasd a történetet két saját mondattal!'}
+];
+let readBooks=new Set();try{let x=JSON.parse(safeGet('hopi_library_read_v1')||'[]');if(Array.isArray(x))readBooks=new Set(x.filter(n=>Number.isInteger(n)&&n>=0&&n<winterBooks.length))}catch(e){}
+let libraryPrevFocus=null,libraryBookIndex=null;
+function libraryHref(b){return librarySource+'#:~:text='+encodeURIComponent(b.find)}
+function libraryProgress(){$('libraryCount').textContent=readBooks.size+' / '+winterBooks.length+' mese elolvasva'}
+function renderLibraryShelf(){const shelf=$('libraryShelf'),search=$('librarySearch').value.toLocaleLowerCase('hu-HU').trim();shelf.replaceChildren();let filtered=winterBooks.map((b,i)=>({...b,i})).filter(b=>(b.title+' '+b.author).toLocaleLowerCase('hu-HU').includes(search));
+ if(!filtered.length){let empty=document.createElement('p');empty.className='libraryEmpty';empty.textContent='Ez a könyv most nem található a polcon. Próbálj más címet!';shelf.append(empty)}
+ for(let k=0;k<filtered.length;k+=6){let rack=document.createElement('div');rack.className='libraryRack';for(let b of filtered.slice(k,k+6)){let btn=document.createElement('button');btn.type='button';btn.className='libraryBook'+(readBooks.has(b.i)?' read':'');btn.style.setProperty('--bookColor',b.color);btn.setAttribute('aria-label',`${b.title} – könyv kinyitása`);let icon=document.createElement('span');icon.className='bookOrn';icon.textContent=b.icon;let title=document.createElement('span');title.className='bookTitle';title.textContent=b.title;let author=document.createElement('span');author.className='bookAuthor';author.textContent=b.author;btn.append(icon,title,author);btn.onclick=()=>openLibraryBook(b.i);rack.append(btn)}shelf.append(rack)}
+ libraryProgress();}
+function showLibraryShelf(){$('libraryReader').classList.remove('visible');$('libraryReader').replaceChildren();$('libraryHome').hidden=false;libraryBookIndex=null;renderLibraryShelf();$('libraryContents').scrollTop=0;}
+function openLibrary(){if(!$('libraryBackdrop').classList.contains('show'))libraryPrevFocus=document.activeElement;$('libraryBackdrop').classList.add('show');$('libraryBackdrop').setAttribute('aria-hidden','false');showLibraryShelf();$('libraryClose').focus();}
+function closeLibrary(){let d=$('libraryBackdrop');if(!d.classList.contains('show'))return;d.classList.remove('show');d.setAttribute('aria-hidden','true');if(libraryPrevFocus?.focus)libraryPrevFocus.focus();}
+function openLibraryBook(i){let b=winterBooks[i];libraryBookIndex=i;$('libraryHome').hidden=true;let reader=$('libraryReader');reader.replaceChildren();reader.classList.add('visible');let back=document.createElement('button');back.type='button';back.className='libBack';back.textContent='← Vissza a könyvespolchoz';back.onclick=showLibraryShelf;
+let book=document.createElement('div');book.className='openTome';let cover=document.createElement('div');cover.className='leaf';cover.innerHTML=`<small>Hópihefalva varázskönyvtára</small><div class="bigBookIcon"></div><h3></h3><p class="readerSource"></p>`;cover.querySelector('.bigBookIcon').textContent=b.icon;cover.querySelector('h3').textContent=b.title;cover.querySelector('.readerSource').textContent='Szerző / megjelölés: '+b.author;
+let page=document.createElement('div');page.className='leaf';let label=document.createElement('small');label.textContent='✦ Nyisd ki, olvasd el, meséld tovább! ✦';let h=document.createElement('h3');h.textContent='A mese titka';let teaser=document.createElement('p');teaser.textContent=b.teaser;let quest=document.createElement('div');quest.className='readerTask';let strong=document.createElement('strong');strong.textContent='🎨 Olvasás utáni varázsküldetés (nem kötelező)';let q=document.createElement('p');q.textContent=b.task;quest.append(strong,q);let src=document.createElement('p');src.className='readerSource';src.textContent='A teljes mesét a Játsszunk együtt! Téli mesék című eredeti oldalán olvashatod.';page.append(label,h,teaser,quest,src);book.append(cover,page);
+let actions=document.createElement('div');actions.className='readerActions';let link=document.createElement('a');link.textContent='📖 A teljes mese elolvasása';link.href=libraryHref(b);link.rel='noopener noreferrer';link.target='_blank';link.title='Az eredeti mesegyűjtemény új lapon nyílik meg, a választott meséhez görgetve';let mark=document.createElement('button');mark.type='button';mark.className='markRead';mark.textContent=readBooks.has(i)?'✓ Már elolvastam':'✓ Elolvastam a mesét';mark.onclick=()=>{readBooks.has(i)?readBooks.delete(i):readBooks.add(i);safeSet('hopi_library_read_v1',JSON.stringify([...readBooks]));mark.textContent=readBooks.has(i)?'✓ Már elolvastam':'✓ Elolvastam a mesét'};actions.append(link,mark);
+let hint=document.createElement('p');hint.className='readerHint';hint.textContent='💡 Chrome/Edge böngészőben a hivatkozás általában a kiválasztott meséhez ugrik. Ha nem, keresd meg a címet az eredeti oldalon. Az olvasáshoz internet szükséges.';
+reader.append(back,book,actions,hint);$('libraryContents').scrollTop=0;}
+$('libraryTopBtn').onclick=openLibrary;$('libraryPin').onclick=openLibrary;$('libraryClose').onclick=closeLibrary;$('libraryBackdrop').onclick=e=>{if(e.target===$('libraryBackdrop'))closeLibrary()};$('librarySearch').oninput=renderLibraryShelf;
+
+
+/* Hópihefalva Téli Hangversenyterme: 7 külső videólink, saját díszlet. */
+const concertLocation=[21.25,5.3,0];
+const winterConcert=[
+ {title:'Téli hangok',artist:'Gryllus Vilmos · hivatalos csatorna',icon:'❄️',url:'https://www.youtube.com/watch?v=Z_kpMtKXLAg',category:'Téli hangok és természeti képek',mission:'Hallgass figyelmesen! Milyen téli hangokat fedezel fel a dalban? Mutass egyet mozdulattal, a többiek találják ki!',description:'A tél különleges hangjait idéző dal.'},
+ {title:'Hóember',artist:'Gryllus Vilmos · Maszkabál',icon:'☃️',url:'https://www.youtube.com/watch?v=euD75CT4VhI',category:'Dal és rajzfilm',mission:'Milyen mozdulatokat végezne a hóember, ha táncra kelne? Találj ki három mozdulatot!',description:'Játékos, animált hóemberes gyerekdal.'},
+ {title:'Hull a pelyhes fehér hó',artist:'Mazsola Klub',icon:'🌨️',url:'https://www.youtube.com/watch?v=K-4RRfo2twM',category:'Télapó-dal',mission:'Éneklés közben jelezd tapssal az egyenletes lüktetést! Ki tudja megtartani a tempót?',description:'Jól ismert téli dal ünnepi feldolgozásban.'},
+ {title:'Száncsengő',artist:'Little Raisin Club / Mazsola Klub',icon:'🔔',url:'https://www.youtube.com/watch?v=0r2Qvp2x-go',category:'Ritmusos téli dal',mission:'Játsszátok el, hogy szánon utaztok! Halkan csilingel a csengő, majd egyre hangosabban – tudtok hangerőt váltani?',description:'Csilingelő hangulatú téli gyerekdal.'},
+ {title:'Kiskarácsony, nagykarácsony',artist:'HeyKids · ünnepi dalválogatás',icon:'🎄',url:'https://www.youtube.com/watch?v=TqsawJlHqn8',category:'Karácsonyi dalok – hosszabb összeállítás',mission:'A dal első részének meghallgatása után találj ki egy saját karácsonyi képet! Mondd el, milyen színekkel festenéd meg!',description:'Az első dal után további gyermekdalok is hallhatók a hosszabb válogatásban.'},
+ {title:'Ember, ember, december',artist:'ZeneOvi · OviTévé',icon:'🐻',url:'https://www.youtube.com/watch?v=ssE8KsIZyAM',category:'Téli gyermekdal · animált videó',mission:'Figyeld a dal játékos, ismétlődő hangjait! Tudtok hozzá tapsolni, majd saját téli mozdulatsort kitalálni?',description:'Vidám, ismétlésekre épülő dal a télről. A gyerekekkel együtt is énekelhető.'},
+ {title:'Hóembernek se keze, se lába',artist:'ZeneOvi · OviTévé',icon:'⛄',url:'https://www.youtube.com/watch?v=7f-wPbbtEKg',category:'Hóemberes gyermekdal · animált videó',mission:'Figyeld meg, hogyan néz ki a dal hóembere! Utána készítsetek egy élő hóemberszobrot, vagy rajzoljátok le a hóembert a dalban hallott részletekkel!',description:'Játékos, hóemberről szóló dal, rajzos vagy mozgásos feldolgozáshoz.'}
+];
+let concertPrevFocus=null,chosenSong=0;
+let concertHeard=new Set();try{let stored=JSON.parse(safeGet('hopi_concert_heard_v1')||'[]');if(Array.isArray(stored))concertHeard=new Set(stored.filter(i=>Number.isInteger(i)&&i>=0&&i<winterConcert.length))}catch(e){}
+function updateConcertMarker(){let b=$('concertPin');if(!b)return;let p=project(concertLocation);if(!p||p.depth>(mode==='walk'?35:130)||p.x<42||p.x>canvas.clientWidth-48||p.y<95||p.y>canvas.clientHeight-85){b.hidden=true;return}b.hidden=false;b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.opacity=mode==='walk'?Math.max(.5,Math.min(1,(36-p.depth)/16)):1}
+function renderConcert(){let list=$('concertProgram');list.replaceChildren();$('concertProgress').textContent=concertHeard.size+' / '+winterConcert.length+' meghallgatva';
+ winterConcert.forEach((s,i)=>{let btn=document.createElement('button');btn.type='button';btn.className='concertSong'+(chosenSong===i?' active':'');btn.setAttribute('aria-label',`${s.title} – műsor kiválasztása`);let disc=document.createElement('span');disc.className='disc';disc.textContent=s.icon;let desc=document.createElement('span');let bold=document.createElement('strong');bold.textContent=s.title;let small=document.createElement('small');small.textContent=s.artist;desc.append(bold,small);btn.append(disc,desc);if(concertHeard.has(i)){let tick=document.createElement('span');tick.className='tick';tick.textContent='✓';btn.append(tick)}btn.onclick=()=>{chosenSong=i;renderConcert()};list.append(btn)});
+ let selected=winterConcert[chosenSong],d=$('concertDetails');d.replaceChildren();$('concertStageIcon').textContent=selected.icon;let heading=document.createElement('h3');heading.textContent=selected.icon+' '+selected.title;let artist=document.createElement('p');artist.textContent=selected.artist+' · '+selected.category;let description=document.createElement('p');description.textContent=selected.description;let mission=document.createElement('div');mission.className='concertMission';let strong=document.createElement('strong');strong.textContent='✨ Választható zenei küldetés';let prompt=document.createElement('p');prompt.textContent=selected.mission;mission.append(strong,prompt);
+ let actions=document.createElement('div');actions.className='concertActions';let go=document.createElement('a');go.href=selected.url;go.rel='noopener noreferrer';go.target='_blank';go.className='concertGo';go.textContent='▶ Dal / videó megnyitása';go.title='A videó a YouTube-on, új lapon indul';
+ let heard=document.createElement('button');heard.type='button';heard.className='concertSeen';heard.textContent=concertHeard.has(chosenSong)?'✓ Meghallgattam':'✓ Meghallgattam – jelölés';heard.onclick=()=>{concertHeard.has(chosenSong)?concertHeard.delete(chosenSong):concertHeard.add(chosenSong);safeSet('hopi_concert_heard_v1',JSON.stringify([...concertHeard]));renderConcert()};
+ let lights=document.createElement('button');lights.type='button';lights.className='concertLights';lights.textContent=$('concertStage').classList.contains('sparkle')?'✨ Fényjáték kikapcsolása':'✨ Színpadi fényjáték';lights.onclick=()=>{$('concertStage').classList.toggle('sparkle');lights.textContent=$('concertStage').classList.contains('sparkle')?'✨ Fényjáték kikapcsolása':'✨ Színpadi fényjáték'};
+ actions.append(go,heard,lights);d.append(heading,artist,description,mission,actions);
+}
+function openConcert(){if(!$('concertBackdrop').classList.contains('show'))concertPrevFocus=document.activeElement;$('concertBackdrop').classList.add('show');$('concertBackdrop').setAttribute('aria-hidden','false');renderConcert();$('concertClose').focus()}
+function closeConcert(){let d=$('concertBackdrop');if(!d.classList.contains('show'))return;d.classList.remove('show');d.setAttribute('aria-hidden','true');if(concertPrevFocus&&concertPrevFocus.focus)concertPrevFocus.focus()}
+$('concertTopBtn').onclick=openConcert;$('concertPin').onclick=openConcert;$('concertClose').onclick=closeConcert;$('concertBackdrop').onclick=e=>{if(e.target===$('concertBackdrop'))closeConcert()};
+
+$('lightBtn').onclick=()=>{magicLight=magicLight==='day'?'dusk':'day';$('lightBtn').textContent=magicLight==='day'?'🌤 Téli nappal':'✨ Aranyló alkony'};
+let lastTime=0;function frame(now){let dt=Math.min(.05,(now-lastTime)/1000||.016);lastTime=now;stepMovement(dt);if(gl&&shaderProgram){let c=cameraState();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(shaderProgram);gl.uniform3f(gl.getUniformLocation(shaderProgram,'uCam'),c.x,c.y,c.z);gl.uniform1f(gl.getUniformLocation(shaderProgram,'uYaw'),c.yaw);gl.uniform1f(gl.getUniformLocation(shaderProgram,'uPitch'),c.pitch);gl.uniform1f(gl.getUniformLocation(shaderProgram,'uFov'),1/Math.tan(65*Math.PI/360));gl.uniform1f(gl.getUniformLocation(shaderProgram,'uAspect'),canvas.width/canvas.height);gl.drawArrays(gl.TRIANGLES,0,vertexCount)}if(fallbackCtx && now-fallbackLast>75){magicalWorld(now);fallbackLast=now}if(frameCount++%2===0){updateMarkers();renderWeather(now)}requestAnimationFrame(frame)}
+try{if(gl){initGL()}else{buildWorld();worldVertices=[]}makeMarkers();resize();changeSnow(snowEnabled);setMode('overview');renderDays();requestAnimationFrame(frame)}catch(err){console.error(err);showToast('A 3D megjelenítés hibába ütközött. Próbáld Chrome vagy Edge böngészőben!')}
+
+</script></body></html>
